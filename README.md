@@ -2,9 +2,9 @@
 
 > Schrap hierboven eventueel wat niet past
 
-- Student: VOORNAAM NAAM
-- Studentennummer: xxxxxxxxx
-- E-mailadres: <voornaam.naam@student.hogent.be>
+- Student: VICTORIA MADRUGA MONTEIRO JORGE
+- Studentennummer: 202407864
+- E-mailadres: <victoria.madrugamonteirojorge@student.hogent.be>
 
 ## Vereisten
 
