@@ -1,0 +1,68 @@
+[Gebruiker]
+*gebruikerID
+email
+gebruikersnaam
+wachtwoord
+voornaam
+achternaam
+
+[Personage]
+*personageID
+voornaam
+achternaam
+foto
+bio
+eigenschappen
++gebruikerID
++verhaalID
+
+[Post]
+*postID
+inhoud
+soort
+datum
++locatieID
++personageID
++postID
+
+
+[PersonageRelatie]
+*id
++vanPersonageID
++naarPersonageID
+relatieType
+
+[Like]
++personageID
++postID
+
+
+[Verhaal]
+*verhaalID
+titel
+omschrijving
+isPrive
++makerID
+
+
+[Locatie]
+*locatieID
+naam
+beschrijving
++verhaalID
+
+
+
+# Relationships
+Personage *--1 Gebruiker
+Personage 1--* Post
+Post 1--* Post
+Personage 1--* PersonageRelatie
+PersonageRelatie *--1 Personage
+Like *--1 Post
+Like *--1 Personage
+Verhaal 1--* Personage
+Verhaal 1--* Locatie
+Verhaal *--1 Gebruiker
+Post *--1 Locatie
+

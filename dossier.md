@@ -46,7 +46,7 @@
 
 > **Instructie:** Voeg hier een afbeelding van jouw ERD toe en licht de belangrijkste entiteiten en relaties kort toe.
 
-![ERD](pad/naar/erd-afbeelding.png)
+![ERD](https://kroki.io/erd/svg/eNp1UUFuhDAMvPsVSL0Rcdg_VKoq9bCqql5WezDggltIUBJY9fd1CGRT1F4SZxiPx8PliWo78xfZK5TdXj8_Ao3IAyTEacQRbtj0_maMbWGRc8UCRLGEy1mYRmNHojbttaj9xf4w3kDNBog70q7pcZpIg8pdqIVsjzhIKeLG-aArl7xZ92ZuwYmyhxb9PIIaTIOew0CVT1dbS27wlYZAFT1uZQzqc94gBm0O2Mh--55IRF7E3fXfEe_RsijfzXv2NIAZZUvLnwvrDtidLS8EasS4axCO_qX1vsmaVU1ZZx4KwEMRVzHa9Tw5SLaLsqpORfq_2YdTVZVFSBPCkT8PlENYcATiiIRCCGbDglz2TJQtncOA3_AWQwKPiwTTK7YT4Qe03O_d)
 
 [Korte toelichting bij het ERD...]
 
