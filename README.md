@@ -21,7 +21,9 @@ Ik verwacht dat volgende software reeds geïnstalleerd is:
 ## Front-end
 
 ## Opstarten
-
+cd frontend
+pnpm install
+pnpm dev
 > Schrijf hier hoe we de applicatie starten (.env bestanden aanmaken, commando's om uit te voeren...)
 
 ## Testen
