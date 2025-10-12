@@ -46,7 +46,7 @@
 
 > **Instructie:** Voeg hier een afbeelding van jouw ERD toe en licht de belangrijkste entiteiten en relaties kort toe.
 
-![ERD](https://kroki.io/erd/svg/eNp1UUFuhDAMvPsVSL0Rcdg_VKoq9bCqql5WezDggltIUBJY9fd1CGRT1F4SZxiPx8PliWo78xfZK5TdXj8_Ao3IAyTEacQRbtj0_maMbWGRc8UCRLGEy1mYRmNHojbttaj9xf4w3kDNBog70q7pcZpIg8pdqIVsjzhIKeLG-aArl7xZ92ZuwYmyhxb9PIIaTIOew0CVT1dbS27wlYZAFT1uZQzqc94gBm0O2Mh--55IRF7E3fXfEe_RsijfzXv2NIAZZUvLnwvrDtidLS8EasS4axCO_qX1vsmaVU1ZZx4KwEMRVzHa9Tw5SLaLsqpORfq_2YdTVZVFSBPCkT8PlENYcATiiIRCCGbDglz2TJQtncOA3_AWQwKPiwTTK7YT4Qe03O_d)
+![ERD](https://kroki.io/erd/svg/eNp1UUFuhDAMvPsVSL2BOOwfKlWVekBV1cuKgwEX3EKCksCqv69DIJui9pI4w3g8Hq5P1JiFv8jUkPdH_fwINCGPEBGrECe4YTu4m9amg1XODfMQhRKulTC1wp5EbT5qUfuL_aGdhoY1EPekbDvgPJOCInVRrGQGxFFKEdfWeV255M1q0EsHVpQddOiWCYpRt-jYDyzS6cXekhp8pdFTaxmBqkrJYs6kgAnMt--ZROBFnNX_yr8Hu-LybtyxoxH0JBsa_lxZ9cC2MrwSFBOGPb1w8C6t9y22nBpKOtNAAB6ysIZWduDZQrSd5WV5yeK_TT5cyjLPfJLgj_R5opyCgjMQRkQUfDA75uWSZ6Ts6ZwG_Ib3GCJ4XsSb3rCDCD-A1e7c)
 
 [Korte toelichting bij het ERD...]
 
@@ -99,54 +99,3 @@
 
 [Suggesties voor verbetering...]
 
-### Reflectie groepswerk
-
-> **Instructies:**
->
-> - Vul dit eerlijk in, we controleren ook de GitHub contributions en pull requests.
-> - Verwijder deze sectie als je alleen hebt gewerkt.
-
-**Hoe verliep het groepswerk?**
-
-> **Instructie:** Vink voor elk groepslid één van de drie opties aan door een 'x' tussen de vierkante haken te plaatsen: `[x]`
-
-- **[Naam student 1]:**
-
-  - [ ] Ik heb minder bijgedragen dan mijn groepsgenoot
-  - [ ] Ik heb evenveel bijgedragen als mijn groepsgenoot
-  - [ ] Ik heb meer bijgedragen dan mijn groepsgenoot
-
-- **[Naam student 2]:**
-  - [ ] Ik heb minder bijgedragen dan mijn groepsgenoot
-  - [ ] Ik heb evenveel bijgedragen als mijn groepsgenoot
-  - [ ] Ik heb meer bijgedragen dan mijn groepsgenoot
-
-**Welke functionaliteiten heeft elk groepslid toegevoegd voor Web Services?**
-
-> **Instructie:** Geef per persoon een duidelijk overzicht van wat die heeft geïmplementeerd voor het project voor het olod Web Services.
-
-- **[Naam student 1]:**
-
-  - [Bijvoorbeeld: Gebruikersregistratie en login systeem]
-  - [Bijvoorbeeld: Dashboard met overzicht functionaliteit]
-  - [Bijvoorbeeld: Integratietesten voor product endpoints]
-
-- **[Naam student 2]:**
-  - [Bijvoorbeeld: Productcatalogus met zoek- en filterfunctionaliteit]
-  - [Bijvoorbeeld: Winkelwagen en checkout proces]
-  - [Bijvoorbeeld: Integratietesten voor winkelwagen endpoints]
-
-**Welke functionaliteiten heeft elk groepslid toegevoegd voor Front-end Web Development?**
-
-> **Instructie:** Geef per persoon een duidelijk overzicht van wat die heeft geïmplementeerd voor het project voor het olod Front-end Web Development.
-
-- **[Naam student 1]:**
-
-  - [Bijvoorbeeld: Gebruikersregistratie en login systeem]
-  - [Bijvoorbeeld: Dashboard met overzicht functionaliteit]
-  - [Bijvoorbeeld: Integratietesten voor product endpoints]
-
-- **[Naam student 2]:**
-  - [Bijvoorbeeld: Productcatalogus met zoek- en filterfunctionaliteit]
-  - [Bijvoorbeeld: Winkelwagen en checkout proces]
-  - [Bijvoorbeeld: Integratietesten voor winkelwagen endpoints]

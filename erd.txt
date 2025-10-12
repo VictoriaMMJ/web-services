@@ -27,7 +27,6 @@ datum
 
 
 [PersonageRelatie]
-*id
 +vanPersonageID
 +naarPersonageID
 relatieType
