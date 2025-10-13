@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { POSTS_DATA } from "../api/mock_folder.js";
-import Post from "./Post.jsx";
+import { POSTS_DATA } from "../../api/mock_folder.js";
+import Post from "../Post.jsx";
 
 export default function PostsList({personageID}) {
   // personageID gaat gebruikt worden om posts te filteren op personage (Enkel posts van personage a)
