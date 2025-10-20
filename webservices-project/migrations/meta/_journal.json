@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1760811527591,
+      "tag": "0000_tired_mariko_yashida",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1760895667726,
+      "tag": "0001_naive_ego",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1760895812592,
+      "tag": "0002_safe_wiccan",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1760984573411,
+      "tag": "0003_eminent_stardust",
+      "breakpoints": true
+    }
+  ]
+}

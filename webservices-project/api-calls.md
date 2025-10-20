@@ -2,16 +2,17 @@
 
 
 ## Gebruiker
-* GET /api/gebruikers
+* GET /api/gebruikers <- geimplement
   * get gebruikers
-* GET /api/gebruikers/:id
-  * get gebruiker met bepaalde id
-* POST /api/gebruikers
+* GET /api/gebruikers/:id <- geimplement
+  * get gebruiker met bepaalde id 
+* POST /api/gebruikers <- geimplement
   * nieuwe gebruiker toevoegen
-* PUT /api/gebruikers/:id
+* PUT /api/gebruikers/:id <- geimplement
   * gebruiker updaten
-* DELETE /api/gebruikers/:id
+* DELETE /api/gebruikers/:id <-geimplent
   * gebruiker verwijderen
+  
 * GET /api/gebruikers/:id/personages
   * get personages die geconnecteerd zijn met een bepaalde user
 * GET /api/gebruikers/:id/verhalen
@@ -50,7 +51,7 @@
   * get de personagerelaties die bij een bepaalde personage horen
 * POST /api/personages/:id/relaties/:personageID
   * maak een personagerelatie aan bij een bepaalde personage
-* PUT /api/personages/:id/relaties/:personageID
+* DELETE /api/personages/:id/relaties/:personageID
   * update een personagerelatie aan bij een bepaalde personage
 * GET /api/personages/:id/posts
   * get posts die horen bij een bepaalde personage
@@ -58,8 +59,6 @@
 
 
 ## Post
-* GET /api/posts
-  * get posts
 * GET /api/posts/:id
   * get bepaalde post
 * POST /api/posts
@@ -68,19 +67,16 @@
   * update een bepaalde post
 * DELETE /api/posts/:id
   * verwijder een bepaalde post
-* GET /api/posts/:id/like 
+* GET /api/posts/:id/likes
   * likes van een post
-* POST /api/posts/:id/like/:personageId 
-  * like van user toevoegen
-* DELETE /api/posts/:id/like/:personageId
-  * like van user verwijderen
+* POST /api/posts/:id/likes/:personageId 
+  * like van personage toevoegen
+* DELETE /api/posts/:id/likes/:personageId
+  * like van personage verwijderen
 
 
 
 ## Locatie
-* GET /api/locaties
-  * get locaties
-  * Gaat niet nodig zijn
 * GET /api/locaties/:id
   * get bepaalde locatie
 * POST /api/locaties
@@ -89,9 +85,6 @@
   * update bepaalde locatie
 * DELETE /api/locaties/:id
   * verwijder bepaalde locatie
-* GET /api/locaties/:id/posts
-  * gaat niet nodig zijn
-  * get posts die bij een bepaalde locatie horen
 
 
 

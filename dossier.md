@@ -65,11 +65,15 @@
   - [Reden van keuze]
 - ...
 
+image processing
+
 ### Web Services
+formidable
 
 - <LINK_NAAR_NPM_PACKAGE>
   - [Reden van keuze]
 - ...
+
 
 ## 🤔 Reflectie
 
