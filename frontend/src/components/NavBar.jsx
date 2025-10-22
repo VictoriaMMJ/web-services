@@ -46,8 +46,6 @@ export default function Navbar() {
           <NavItem to="/gebruiker"> Gebruiker</NavItem>
           <NavItem to="/blog"> Personage</NavItem>
           <NavItem to="/verhaal">Verhaal</NavItem>
-          <NavItem to="/makeverhaal">maak Verhaal</NavItem>
-          <NavItem to="/makepersonage">maak personage</NavItem>
         </div>
 
       </nav>
@@ -72,8 +70,6 @@ export default function Navbar() {
               <NavItem to="/gebruiker" options="block p-4 text-sm font-semibold"> Gebruiker</NavItem>
               <NavItem to="/blog" options="block p-4 text-sm font-semibold"> Personage</NavItem>
               <NavItem to="/verhaal" options="block p-4 text-sm font-semibold">Verhaal</NavItem>
-              <NavItem to="/makeverhaal" options="block p-4 text-sm font-semibold">maak Verhaal</NavItem>
-              <NavItem to="/makepersonage" options="block p-4 text-sm font-semibold">maak personage</NavItem>
             </ul>
           </div>
 
