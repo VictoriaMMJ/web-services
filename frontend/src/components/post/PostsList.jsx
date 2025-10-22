@@ -25,6 +25,7 @@ export default function PostList(personage) {
   //PostList Verhaal => filter op Verhaal id
 
   //aparte filter functie eerst doen? afhankelijk of isVerhaal waar is?
+  //USENAVIGATE!!! (einde hoofdstuk 3)
   return (
     <>
       <h1 className="text-4xl mb-4">Posts</h1>

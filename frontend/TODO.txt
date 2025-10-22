@@ -28,3 +28,6 @@ Personage
 
 Post:
 	-> post
+
+
+  index.css -> nadenken over welke soort layout ik wil hebben (hoofdstuk 3 einde)
