@@ -21,18 +21,18 @@ export default function PostList(personage) {
       .sort((a, b) => a.datum.localeCompare(b.datum));
   };
 
-  // 👇 5
+  //PostList blog => filter op personage id
+  //PostList Verhaal => filter op Verhaal id
+
+  //aparte filter functie eerst doen? afhankelijk of isVerhaal waar is?
   return (
     <>
       <h1 className="text-4xl mb-4">Posts</h1>
-      {/* 👇 */}
-
       {posts.filter(((p) => {
         return p.personage.id == 1 && p.reactieOpPostId == null; // nu vaste waarde personageID
       })).sort((a, b) => a.datum.localeCompare(b.datum)).map((post) => ( //sorteer chronologisch
         <div key={post.id} className="mb-6">
           <Post {...post} onDelete={handleDeletePosts} />
-          {/* Reacties onder de hoofdpost */}
           <div className="ml-6 mt-2 border-l pl-4">
             {getReacties(post.id).map((reactie) => (
               <Post key={reactie.id} {...reactie} onDelete={handleDeletePosts} />

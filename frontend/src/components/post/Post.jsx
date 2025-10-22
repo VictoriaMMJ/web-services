@@ -8,17 +8,22 @@ export default function Post({ id, inhoud, datum, locatieID, personage, reactieO
   };
 
   return (
-    <div className="">
+    <div>
       <div>
         {personage.firstName} {personage.lastName} heeft
         {reactieOpPostId ? ' gereageerd' : ' gecommented'}:
       </div>
-      <div>
+      <div className="">
         {inhoud}
       </div>
-      Op {datum}
-      <button onClick={handleClick}> Reageer op Comment</button>
-      <button onClick={handeDelete}>Verwijder Post</button>
+      <div className="grid-cols-2 p-1">
+        Op {datum}
+        <div>
+          <button className='pr-1'onClick={handleClick}> Reageer op Comment</button> 
+          <button onClick={handeDelete}> Verwijder Post</button>
+        </div>
+      </div>
+
     </div>
   );
 }

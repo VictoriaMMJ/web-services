@@ -11,13 +11,6 @@ const NavItem = ({ to, children, options }) => {
   );
 };
 
-const Logo = () => {
-  return (
-    <Link to="/transactions" className="mr-auto flex items-center space-x-2 text-blue-600 hover:text-blue-800">
-      <span className="font-semibold text-lg">Budget</span>
-    </Link>
-  );
-};
 
 export default function Navbar() {
 
@@ -40,13 +33,13 @@ export default function Navbar() {
           </button>
         </div>
 
-        <div className='hidden lg:flex lg:mx-auto lg:justify-between  lg:w-auto lg:space-x-6'>
+        <ul className='hidden lg:flex lg:mx-auto lg:justify-between  lg:w-auto lg:space-x-6'>
           <NavItem to="/homepage"> Homepage</NavItem>
           <NavItem to="/zoeken"> Zoeken</NavItem>
           <NavItem to="/gebruiker"> Gebruiker</NavItem>
           <NavItem to="/blog"> Personage</NavItem>
           <NavItem to="/verhaal">Verhaal</NavItem>
-        </div>
+        </ul>
 
       </nav>
       <div className={`navbar-menu relative z-50 ${isNavbarOpen ? 'block' : 'hidden'}`}>
