@@ -7,5 +7,6 @@ import { DrizzleModule } from 'src/drizzle/drizzle.module';
   imports: [DrizzleModule],
   controllers: [GebruikerController],
   providers: [GebruikerService],
+  exports: [GebruikerService],
 })
-export class GebruikerModule {}
+export class GebruikerModule { }

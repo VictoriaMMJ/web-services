@@ -8,4 +8,4 @@ import { DrizzleModule } from 'src/drizzle/drizzle.module';
   controllers: [PersonageController],
   providers: [PersonageService]
 })
-export class PersonageModule {}
+export class PersonageModule { }

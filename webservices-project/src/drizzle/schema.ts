@@ -101,50 +101,50 @@ export const personageRelaties = mysqlTable('personage_relaties', {
 
 export const gebruikerRelations = relations(gebruikers, ({ many }) => ({
   verhalen: many(verhalen),
-  personages: many(verhalen),
-}));
-
-export const locatieRelations = relations(locaties, ({ many, one }) => ({
-  posts: many(posts),
-  verhalen: one(verhalen, {
-    fields: [locaties.verhaalId],
-    references: [verhalen.id],
-  }),
+  personages: many(personages),
 }));
 
 export const verhaalRelations = relations(verhalen, ({ many, one }) => ({
   locaties: many(locaties),
   personages: many(personages),
-  gebruikers: one(gebruikers, {
+  gebruiker: one(gebruikers, {
     fields: [verhalen.makerId],
     references: [gebruikers.id],
+  }),
+}));
+
+export const locatieRelations = relations(locaties, ({ many, one }) => ({
+  posts: many(posts),
+  verhaal: one(verhalen, {
+    fields: [locaties.verhaalId],
+    references: [verhalen.id],
   }),
 }));
 
 export const personageRelations = relations(personages, ({ many, one }) => ({
   posts: many(posts),
   personageRelaties: many(personageRelaties),
-  gebruikers: one(gebruikers, {
+  gebruiker: one(gebruikers, {
     fields: [personages.userId],
     references: [gebruikers.id],
   }),
-  verhalen: one(verhalen, {
+  verhaal: one(verhalen, {
     fields: [personages.verhaalId],
     references: [verhalen.id],
   }),
 }));
 
 export const postRelations = relations(posts, ({ one }) => ({
-  locaties: one(locaties, {
+  locatie: one(locaties, {
     fields: [posts.locatieId],
     references: [locaties.id],
   }),
-  personages: one(personages, {
+  personage: one(personages, {
     fields: [posts.personageId],
     references: [personages.id],
   }),
 
-  posts: one(posts, {
+  post: one(posts, {
     fields: [posts.postId],
     references: [posts.id],
   }),

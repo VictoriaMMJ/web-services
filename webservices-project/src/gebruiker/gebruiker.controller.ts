@@ -11,6 +11,7 @@ import {
 } from '@nestjs/common';
 import {
   CreateGebruikerRequestDto,
+  GebruikerDetailResponseDto,
   GebruikerListResponseDto,
   GebruikersResponseDto,
   UpdateGebruikerRequestDto,
@@ -27,7 +28,9 @@ export class GebruikerController {
   }
 
   @Get(':id')
-  getGebruikerById(@Param('id') id: string): GebruikersResponseDto {
+  getGebruikerById(
+    @Param('id') id: string,
+  ): Promise<GebruikerDetailResponseDto> {
     return this.gebruikerService.getById(Number(id));
   }
 
@@ -35,19 +38,19 @@ export class GebruikerController {
   @HttpCode(HttpStatus.CREATED)
   createGebruiker(
     @Body() createGebruikerDto: CreateGebruikerRequestDto,
-  ): GebruikersResponseDto {
+  ): Promise<GebruikersResponseDto> {
     return this.gebruikerService.create(createGebruikerDto);
   }
   @Put(':id')
   updateGebruiker(
     @Param('id') id: string,
     @Body() updateGebruikerDto: UpdateGebruikerRequestDto,
-  ): GebruikersResponseDto {
+  ): Promise<GebruikersResponseDto> {
     return this.gebruikerService.updateById(Number(id), updateGebruikerDto);
   }
 
   @Delete(':id')
-  deleteGebruiker(@Param('id') id: string): void {
-    this.gebruikerService.deleteById(Number(id));
+  deleteGebruiker(@Param('id') id: string): Promise<void> {
+    return this.gebruikerService.deleteById(Number(id));
   }
 }

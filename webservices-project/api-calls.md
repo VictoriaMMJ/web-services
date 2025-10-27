@@ -13,7 +13,7 @@
 * DELETE /api/gebruikers/:id <-geimplent
   * gebruiker verwijderen
   
-* GET /api/gebruikers/:id/personages
+* GET /api/gebruikers/:id/personages <- nu doen
   * get personages die geconnecteerd zijn met een bepaalde user
 * GET /api/gebruikers/:id/verhalen
   * get verhalen die gemaakt zijn door een bepaalde gebruiker
@@ -67,12 +67,7 @@
   * update een bepaalde post
 * DELETE /api/posts/:id
   * verwijder een bepaalde post
-* GET /api/posts/:id/likes
-  * likes van een post
-* POST /api/posts/:id/likes/:personageId 
-  * like van personage toevoegen
-* DELETE /api/posts/:id/likes/:personageId
-  * like van personage verwijderen
+
 
 
 

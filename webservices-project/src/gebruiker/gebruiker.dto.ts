@@ -1,3 +1,5 @@
+import { PersonagesResponseDto } from 'src/personage/personage.dto';
+
 export class CreateGebruikerRequestDto {
   username: string;
   email: string;
@@ -14,4 +16,8 @@ export class GebruikersResponseDto extends CreateGebruikerRequestDto {
 
 export class GebruikerListResponseDto {
   items: GebruikersResponseDto[];
+}
+
+export class GebruikerDetailResponseDto extends GebruikersResponseDto {
+  personages: PersonagesResponseDto[];
 }

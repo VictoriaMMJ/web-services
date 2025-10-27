@@ -17,7 +17,8 @@ export class PersonageService {
   ) { }
   async getAll(): Promise<PersonageListResponseDto> {
     const items = await this.db.query.personages.findMany();
-    return { items };
+    throw new Error('Nog nie geimplemented');
+
   }
 
   getById(id: number): PersonagesResponseDto {
@@ -25,7 +26,7 @@ export class PersonageService {
     if (!personage) {
       throw new NotFoundException('Er bestaat geen personage met deze id');
     }
-    return personage;
+    throw new Error('Nog nie geimplemented');
   }
 
   create({
@@ -42,23 +43,14 @@ export class PersonageService {
       bio,
     };
     PERSONAGES.push(newPersonage);
-    return newPersonage;
+    throw new Error('Nog nie geimplemented');
+
   }
   updateById(
     id: number,
     { firstName, lastName, foto, bio }: CreatePersonageRequestDto,
   ): PersonagesResponseDto {
-    let personage = this.getById(id);
-    if (personage) {
-      personage = {
-        id: id,
-        firstName,
-        lastName,
-        foto,
-        bio,
-      };
-    }
-    return personage;
+    throw new Error('Nog nie geimplemented');
   }
 
   deleteById(id: number): void {
