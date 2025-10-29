@@ -27,7 +27,7 @@ export class PersonageController {
   }
 
   @Get(':id')
-  getPersonageById(@Param('id') id: string): PersonagesResponseDto {
+  getPersonageById(@Param('id') id: string): Promise<PersonagesResponseDto> {
     return this.personageService.getById(Number(id));
   }
 
@@ -35,19 +35,19 @@ export class PersonageController {
   @HttpCode(HttpStatus.CREATED)
   createPersonage(
     @Body() createPersonageDto: CreatePersonageRequestDto,
-  ): PersonagesResponseDto {
+  ): Promise<PersonagesResponseDto> {
     return this.personageService.create(createPersonageDto);
   }
   @Put(':id')
   updatePersonage(
     @Param('id') id: string,
     @Body() updatePersonageDto: UpdatePersonageRequestDto,
-  ): PersonagesResponseDto {
+  ): Promise<PersonagesResponseDto> {
     return this.personageService.updateById(Number(id), updatePersonageDto);
   }
 
   @Delete(':id')
-  deletePersonage(@Param('id') id: string): void {
-    this.personageService.deleteById(Number(id));
+  deletePersonage(@Param('id') id: string): Promise<void> {
+    return this.personageService.deleteById(Number(id));
   }
 }

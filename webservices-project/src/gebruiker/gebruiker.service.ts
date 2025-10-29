@@ -25,12 +25,19 @@ export class GebruikerService {
   }
 
   async getById(id: number): Promise<GebruikerDetailResponseDto> {
-    const gebruiker = await (this.db.query.gebruikers as any).findFirst({
+    const gebruiker = await this.db.query.gebruikers.findFirst({
       where: eq(gebruikers.id, id),
       with: {
         personages: {
-          gebruiker: true,
-          verhaal: true,
+          with: {
+            gebruiker: true,
+            verhaal: true,
+          },
+        },
+        verhalen: {
+          with: {
+            gebruiker: true,
+          },
         },
       },
     });

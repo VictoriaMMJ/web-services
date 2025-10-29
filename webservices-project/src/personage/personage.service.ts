@@ -1,5 +1,4 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { PERSONAGES, Personage } from 'api/mock_data';
 import {
   CreatePersonageRequestDto,
   PersonageListResponseDto,
@@ -9,6 +8,8 @@ import {
   type DatabaseProvider,
   InjectDrizzle,
 } from '../drizzle/drizzle.provider';
+import { personages } from 'src/drizzle/schema';
+import { and, eq } from 'drizzle-orm';
 @Injectable()
 export class PersonageService {
   constructor(
@@ -16,47 +17,79 @@ export class PersonageService {
     private readonly db: DatabaseProvider,
   ) { }
   async getAll(): Promise<PersonageListResponseDto> {
-    const items = await this.db.query.personages.findMany();
-    throw new Error('Nog nie geimplemented');
-
+    const items = await this.db.query.personages.findMany({
+      columns: {
+        id: true,
+        firstName: true,
+        lastName: true,
+        foto: true,
+        bio: true,
+      },
+      with: {
+        gebruiker: true,
+        verhaal: true,
+      },
+    });
+    return { items };
   }
 
-  getById(id: number): PersonagesResponseDto {
-    const personage = PERSONAGES.find((item: Personage) => item.id === id);
+  async getById(id: number): Promise<PersonagesResponseDto> {
+    const personage = await this.db.query.personages.findFirst({
+      columns: {
+        id: true,
+        firstName: true,
+        lastName: true,
+        foto: true,
+        bio: true,
+        verhaalId: true, //nadenken over wat we meegeven (False)
+        userId: true,
+      },
+      where: eq(personages.id, id),
+      with: {
+        gebruiker: true,
+        verhaal: true,
+      },
+    });
+
     if (!personage) {
       throw new NotFoundException('Er bestaat geen personage met deze id');
     }
     throw new Error('Nog nie geimplemented');
   }
 
-  create({
-    firstName,
-    lastName,
-    foto,
-    bio,
-  }: CreatePersonageRequestDto): PersonagesResponseDto {
-    const newPersonage = {
-      id: Math.max(...PERSONAGES.map((item: Personage) => item.id)) + 1,
+  async create(dto: CreatePersonageRequestDto): Promise<PersonagesResponseDto> {
+
+    const [newPersonage] = await this.db
+      .insert(personages)
+      .values(dto)
+      .$returningId();
+
+    return this.getById(newPersonage.id);
+  }
+  async updateById(
+    id: number,
+    {
       firstName,
       lastName,
       foto,
       bio,
-    };
-    PERSONAGES.push(newPersonage);
-    throw new Error('Nog nie geimplemented');
-
+      verhaalId,
+      userId,
+    }: CreatePersonageRequestDto,
+  ): Promise<PersonagesResponseDto> {
+    await this.db
+      .update(personages)
+      .set({ firstName, lastName, foto, bio, verhaalId })
+      .where(and(eq(personages.id, id), eq(personages.userId, userId)));
+    return this.getById(id);
   }
-  updateById(
-    id: number,
-    { firstName, lastName, foto, bio }: CreatePersonageRequestDto,
-  ): PersonagesResponseDto {
-    throw new Error('Nog nie geimplemented');
-  }
 
-  deleteById(id: number): void {
-    const index = PERSONAGES.findIndex((item: Personage) => item.id === id);
-    if (index >= 0) {
-      PERSONAGES.splice(index, 1);
+  async deleteById(id: number): Promise<void> {
+    const [verwijderd] = await this.db
+      .delete(personages)
+      .where(eq(personages.id, id));
+    if (verwijderd.affectedRows === 0) {
+      throw new NotFoundException('Er bestaat geen personage met deze id');
     }
   }
 }
