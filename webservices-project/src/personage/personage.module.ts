@@ -6,6 +6,7 @@ import { DrizzleModule } from 'src/drizzle/drizzle.module';
 @Module({
   imports: [DrizzleModule],
   controllers: [PersonageController],
-  providers: [PersonageService]
+  providers: [PersonageService],
+  exports: [PersonageService],
 })
 export class PersonageModule { }

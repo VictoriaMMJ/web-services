@@ -8,8 +8,8 @@ import {
   type DatabaseProvider,
   InjectDrizzle,
 } from '../drizzle/drizzle.provider';
-import { personages } from 'src/drizzle/schema';
-import { and, eq } from 'drizzle-orm';
+import { personageRelaties, personages, posts } from 'src/drizzle/schema';
+import { and, eq, getTableColumns } from 'drizzle-orm';
 @Injectable()
 export class PersonageService {
   constructor(
@@ -41,8 +41,6 @@ export class PersonageService {
         lastName: true,
         foto: true,
         bio: true,
-        verhaalId: true, //nadenken over wat we meegeven (False)
-        userId: true,
       },
       where: eq(personages.id, id),
       with: {
@@ -54,11 +52,10 @@ export class PersonageService {
     if (!personage) {
       throw new NotFoundException('Er bestaat geen personage met deze id');
     }
-    throw new Error('Nog nie geimplemented');
+    return personage;
   }
 
   async create(dto: CreatePersonageRequestDto): Promise<PersonagesResponseDto> {
-
     const [newPersonage] = await this.db
       .insert(personages)
       .values(dto)
@@ -90,6 +87,65 @@ export class PersonageService {
       .where(eq(personages.id, id));
     if (verwijderd.affectedRows === 0) {
       throw new NotFoundException('Er bestaat geen personage met deze id');
+    }
+  }
+
+  async getRelationsFromPersonageID(
+    personageId: number,
+  ): Promise<PersonageListResponseDto> {
+    const items = await this.db
+      .select(getTableColumns(personages))
+      .from(personageRelaties)
+      .innerJoin(
+        personages,
+        eq(personages.id, personageRelaties.naarPersonageId),
+      )
+      .where(eq(personageRelaties.vanPersonageId, personageId));
+
+    return { items };
+  }
+
+  async getPostsFromPersonageID(id: number) {
+    const items = await this.db.query.posts.findMany({
+      where: eq(posts.personageId, id),
+      with: {
+        locatie: true,
+        personage: true,
+        post: true,
+      },
+    });
+
+    return { items };
+  }
+
+  async addRelation(vanId: number, naarId: number) {
+    const exists = await this.db.query.personages.findFirst({
+      where: eq(personages.id, naarId),
+    });
+    if (!exists) {
+      throw new NotFoundException('Doelpersonage bestaat niet');
+    }
+
+    await this.db.insert(personageRelaties).values({
+      vanPersonageId: vanId,
+      naarPersonageId: naarId,
+    });
+
+    return this.getRelationsFromPersonageID(vanId);
+  }
+
+  async deleteRelation(vanId: number, naarId: number) {
+    const [removed] = await this.db
+      .delete(personageRelaties)
+      .where(
+        and(
+          eq(personageRelaties.vanPersonageId, vanId),
+          eq(personageRelaties.naarPersonageId, naarId),
+        ),
+      );
+
+    if (removed.affectedRows === 0) {
+      throw new NotFoundException('Relatie bestaat niet');
     }
   }
 }

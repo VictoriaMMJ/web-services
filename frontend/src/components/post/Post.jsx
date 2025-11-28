@@ -20,6 +20,7 @@ export default function Post({ id, inhoud, datum, locatieID, personage, reactieO
         Op {datum}
         <div>
           <button className='pr-1'onClick={handleClick}> Reageer op Comment</button> 
+          <button className='pr-1' onClick={handeDelete}> Bewerk Post</button> {/** <- Conditional statement: is user personages = personage id post? toon button */}
           <button onClick={handeDelete}> Verwijder Post</button>
         </div>
       </div>

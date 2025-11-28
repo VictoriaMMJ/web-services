@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { HealthController } from './health/health.controller';
@@ -8,6 +8,13 @@ import { DrizzleModule } from './drizzle/drizzle.module';
 import { PersonageModule } from './personage/personage.module';
 import { PostModule } from './post/post.module';
 import configuration from './config/configuration';
+import { LoggerMiddleware } from './lib/logger.middleware';
+import { AuthModule } from './auth/auth.module';
+import { SessionModule } from './session/session.module';
+import { APP_GUARD } from '@nestjs/core';
+import { AuthGuard } from './auth/guards/auth.guard';
+import { LocatieModule } from './locatie/locatie.module';
+import { VerhaalModule } from './verhaal/verhaal.module';
 
 @Module({
   imports: [
@@ -19,8 +26,23 @@ import configuration from './config/configuration';
     DrizzleModule,
     PersonageModule,
     PostModule,
+    AuthModule,
+    SessionModule,
+    LocatieModule,
+    VerhaalModule,
   ],
   controllers: [AppController, HealthController],
-  providers: [AppService],
+  providers: [
+    AppService,
+    {
+      provide: APP_GUARD,
+      useClass: AuthGuard, // 👈
+    },
+  ],
 })
-export class AppModule { }
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    // 👈 1
+    consumer.apply(LoggerMiddleware).forRoutes('*path'); // 👈 2
+  }
+}

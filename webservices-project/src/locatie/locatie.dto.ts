@@ -10,3 +10,4 @@ export class createLocatieRequestDto extends LocatieResponseDto {
   id: number;
   verhaalId: number;
 }
+

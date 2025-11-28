@@ -23,8 +23,8 @@ export const gebruikers = mysqlTable(
   {
     id: int('id', { unsigned: true }).primaryKey().autoincrement(),
     username: varchar('name', { length: 31 }).notNull(), //32 is meestal de limiet
-    email: varchar('email', { length: 255 }).notNull(), //langer dan dit gaat geen enkele email zijn
-    password: varchar('password', { length: 255 }).notNull(), // NIET ACCURAART: MOET GEHASHT WORDEN
+    email: varchar('email', { length: 255 }).notNull(),
+    passwordHash: varchar('password_hash', { length: 255 }).notNull(),
     firstName: varchar('firstName', { length: 63 }).notNull(), // 64 characters is genoeg voor een voornaam
     lastName: varchar('lastName', { length: 63 }).notNull(), // 64 characters is genoeg voor een achternaam
   },
@@ -37,7 +37,7 @@ export const personages = mysqlTable('personages', {
   id: int('id', { unsigned: true }).primaryKey().autoincrement(),
   firstName: varchar('firstName', { length: 31 }).notNull(), //32 is meestal de limiet
   lastName: varchar('lastName', { length: 31 }).notNull(), //langer dan dit gaat geen enkele email zijn
-  foto: text('foto').notNull(), //NIET ACCURAACT: gaat via multer moeten om bestandslocatie te fixen
+  foto: text('foto'), //NIET ACCURAACT: gaat via multer moeten om bestandslocatie te fixen
   bio: text('bio').notNull(),
   userId: int('user_id', { unsigned: true })
     .references(() => gebruikers.id, { onDelete: 'cascade' })

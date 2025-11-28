@@ -8,6 +8,8 @@ import {
   HttpStatus,
   Put,
   Delete,
+  UseInterceptors,
+  UploadedFile,
 } from '@nestjs/common';
 import {
   CreatePersonageRequestDto,
@@ -17,6 +19,9 @@ import {
 } from './personage.dto';
 
 import { PersonageService } from './personage.service';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { diskStorage } from 'multer';
+import { extname } from 'path';
 
 @Controller('personages')
 export class PersonageController {
@@ -27,27 +32,59 @@ export class PersonageController {
   }
 
   @Get(':id')
-  getPersonageById(@Param('id') id: string): Promise<PersonagesResponseDto> {
+  async getPersonageById(
+    @Param('id') id: string,
+  ): Promise<PersonagesResponseDto> {
     return this.personageService.getById(Number(id));
   }
 
   @Post()
   @HttpCode(HttpStatus.CREATED)
-  createPersonage(
+  @UseInterceptors(
+    FileInterceptor('foto', {
+      storage: diskStorage({
+        destination: './uploads/personages',
+        filename: (req, file, callback) => {
+          const unique = Date.now() + '-' + Math.round(Math.random() * 1000);
+          callback(null, unique + extname(file.originalname));
+        },
+      }),
+    }),
+  )
+  async createPersonage(
+    @UploadedFile() file: Express.Multer.File,
     @Body() createPersonageDto: CreatePersonageRequestDto,
   ): Promise<PersonagesResponseDto> {
+    createPersonageDto.foto = file.filename;
     return this.personageService.create(createPersonageDto);
   }
+
   @Put(':id')
-  updatePersonage(
+  @UseInterceptors(
+    FileInterceptor('foto', {
+      storage: diskStorage({
+        destination: './uploads/personages',
+        filename: (req, file, callback) => {
+          const unique = Date.now() + '-' + Math.round(Math.random() * 1000);
+          callback(null, unique + extname(file.originalname));
+        },
+      }),
+    }),
+  )
+  async updatePersonage(
     @Param('id') id: string,
+    @UploadedFile() file: Express.Multer.File,
     @Body() updatePersonageDto: UpdatePersonageRequestDto,
   ): Promise<PersonagesResponseDto> {
+    if (file) updatePersonageDto.foto = file.filename;
     return this.personageService.updateById(Number(id), updatePersonageDto);
   }
 
   @Delete(':id')
-  deletePersonage(@Param('id') id: string): Promise<void> {
+  async deletePersonage(@Param('id') id: string): Promise<void> {
     return this.personageService.deleteById(Number(id));
   }
+
+  // get relaties
+  // roept op van  personage
 }

@@ -17,6 +17,14 @@ Forms => maak personage aan
 
 GET BY ID BEKIJK INDEX
 
+Fix layout.
+
+Geef user en personage door aan de hand van mini personage in navbar
+
+-> in navbar component personageswitch met list minipersonages
+-> gebruik context hiervoor
+
+
 
 user
 	-> Lijst personages

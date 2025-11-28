@@ -1,6 +1,7 @@
 import { drizzle } from 'drizzle-orm/mysql2';
 import * as mysql from 'mysql2/promise';
 import * as schema from './schema';
+import * as argon2 from 'argon2';
 
 const connection = mysql.createPool({
   uri: process.env.DATABASE_URL,
@@ -11,7 +12,14 @@ const db = drizzle(connection, {
   schema,
   mode: 'default',
 });
-
+async function hashPassword(password: string): Promise<string> {
+  return argon2.hash(password, {
+    type: argon2.argon2id,
+    hashLength: 32,
+    timeCost: 2,
+    memoryCost: 2 ** 16,
+  });
+}
 async function resetDatabase() {
   console.log('Resetting database...');
 
@@ -28,7 +36,7 @@ async function seedGebruikers() {
       id: 1,
       username: 'johnD',
       email: 'john.doe@hotmail.com',
-      password: 'jdww',
+      passwordHash: await hashPassword('jdww'),
       firstName: 'john',
       lastName: 'doe',
     },
@@ -36,7 +44,7 @@ async function seedGebruikers() {
       id: 2,
       username: 'jane',
       email: 'jane.doe@hotmail.com',
-      password: 'janeww',
+      passwordHash: await hashPassword('janeww'),
       firstName: 'jane',
       lastName: 'doe',
     },
@@ -44,7 +52,7 @@ async function seedGebruikers() {
       id: 3,
       username: 'jake',
       email: 'jake.doe@hotmail.com',
-      password: 'jakeww',
+      passwordHash: await hashPassword('jakeww'),
       firstName: 'jake',
       lastName: 'doe',
     },
@@ -134,7 +142,7 @@ async function seedPost() {
       id: 1,
       inhoud: 'Dit is een post',
       isReactie: false,
-      datum: new Date("03/05/2025"),
+      datum: new Date('03/05/2025'),
       locatieId: null,
       personageId: 1,
       postId: null,
@@ -143,7 +151,7 @@ async function seedPost() {
       id: 2,
       inhoud: 'Dit is een reactie',
       isReactie: true,
-      datum: new Date("04/05/2025"),
+      datum: new Date('04/05/2025'),
       locatieId: 1,
       personageId: 3,
       postId: 1,
@@ -160,23 +168,23 @@ async function seedPersonageRelaties() {
     {
       vanPersonageId: 1,
       naarPersonageId: 2,
-      relatieType: "vrienden"
+      relatieType: 'vrienden',
     },
     {
       vanPersonageId: 2,
       naarPersonageId: 1,
-      relatieType: "vrienden"
+      relatieType: 'vrienden',
     },
     {
       vanPersonageId: 2,
       naarPersonageId: 3,
-      relatieType: "siblings"
+      relatieType: 'siblings',
     },
     {
       vanPersonageId: 3,
       naarPersonageId: 2,
-      relatieType: "siblings"
-    }
+      relatieType: 'siblings',
+    },
   ]);
 
   console.log('relaties seeded successfully\n');

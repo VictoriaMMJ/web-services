@@ -24,6 +24,13 @@ export class PostController {
     return this.postService.getAll();
   }
 
+  @Get()
+  async getResponsesPost(
+    @Param('id') id: number,
+  ): Promise<PostListResponseDto> {
+    return this.postService.getResponses(id);
+  }
+
   @Get(':id')
   async getPostById(@Param('id') id: string): Promise<PostResponseDto> {
     return this.postService.getById(Number(id));

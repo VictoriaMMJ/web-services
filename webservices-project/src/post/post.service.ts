@@ -18,7 +18,6 @@ export class PostService {
     private readonly db: DatabaseProvider,
   ) { }
   async getAll(): Promise<PostListResponseDto> {
-    // Kans groot dat dit verwijderd mag worden met list
     const items = await this.db.query.posts.findMany({
       columns: {
         id: true,
@@ -26,6 +25,24 @@ export class PostService {
         isReactie: true,
         datum: true,
       },
+      with: {
+        locatie: true,
+        personage: true,
+        post: true,
+      },
+    });
+    return { items };
+  }
+
+  async getResponses(postid: number): Promise<PostListResponseDto> {
+    const items = await this.db.query.posts.findMany({
+      columns: {
+        id: true,
+        inhoud: true,
+        isReactie: true,
+        datum: true,
+      },
+      where: eq(posts.postId, postid),
       with: {
         locatie: true,
         personage: true,
@@ -78,7 +95,7 @@ export class PostService {
       .update(posts)
       .set({ inhoud, datum: new Date(datum), locatieId })
       .where(eq(posts.id, id));
-      return this.getById(id)
+    return this.getById(id);
   }
 
   async deleteById(id: number): Promise<void> {
@@ -87,4 +104,7 @@ export class PostService {
       throw new NotFoundException('Geen posts met deze ID');
     }
   }
+
+
+  
 }
