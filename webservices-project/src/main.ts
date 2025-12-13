@@ -17,7 +17,9 @@ import helmet from 'helmet';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
 async function bootstrap() {
-  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+    logger: process.env.LOG_DISABLED === 'true' ? false : undefined,
+  });
   app.setGlobalPrefix('api'); // 👈
 
   const config = app.get(ConfigService<ServerConfig>);
@@ -56,11 +58,13 @@ async function bootstrap() {
   app.useStaticAssets(join(__dirname, '..', 'uploads'), {
     prefix: '/uploads/',
   }); // kan mss wegggehaald worden? met behulp van uploads/personages kan ik toch alle foto's in de frontend opvragen
-  app.useLogger(
-    new CustomLogger({
-      logLevels: log.levels,
-    }),
-  );
+  if (!log.disabled) {
+    app.useLogger(
+      new CustomLogger({
+        logLevels: log.levels,
+      }),
+    );
+  }
   const swaggerConfig = new DocumentBuilder()
     .setTitle('Project Web Services') // 👈 3
     .setDescription('The Project api') // 👈 4

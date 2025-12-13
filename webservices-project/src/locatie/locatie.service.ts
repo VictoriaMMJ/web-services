@@ -2,10 +2,15 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import {
   type DatabaseProvider,
   InjectDrizzle,
-} from 'src/drizzle/drizzle.provider';
-import { createLocatieRequestDto, LocatieResponseDto } from './locatie.dto';
-import { locaties } from 'src/drizzle/schema';
-import { and, eq } from 'drizzle-orm';
+} from '../drizzle/drizzle.provider';
+import {
+  createLocatieRequestDto,
+  LocatieDetailResponseDto,
+  LocatieListResponseDto,
+  LocatieResponseDto,
+} from './locatie.dto';
+import { locaties, verhalen } from '../drizzle/schema';
+import { and, eq, getTableColumns } from 'drizzle-orm';
 
 @Injectable()
 export class LocatieService {
@@ -13,7 +18,7 @@ export class LocatieService {
     @InjectDrizzle()
     private readonly db: DatabaseProvider,
   ) { }
-  async getById(id: number): Promise<LocatieResponseDto> {
+  async getById(id: number): Promise<LocatieDetailResponseDto> {
     const locatie = await this.db.query.locaties.findFirst({
       columns: {
         id: true,
@@ -31,7 +36,7 @@ export class LocatieService {
     return locatie;
   }
 
-  async create(dto: createLocatieRequestDto): Promise<LocatieResponseDto> {
+  async create(dto: createLocatieRequestDto): Promise<LocatieDetailResponseDto> {
     const [newLocatie] = await this.db
       .insert(locaties)
       .values(dto)
@@ -42,7 +47,7 @@ export class LocatieService {
   async updateById(
     id: number,
     { naam, beschrijving, verhaalId }: createLocatieRequestDto,
-  ): Promise<LocatieResponseDto> {
+  ): Promise<LocatieDetailResponseDto> {
     await this.db
       .update(locaties)
       .set({ naam, beschrijving })
@@ -57,5 +62,15 @@ export class LocatieService {
     if (verwijderd.affectedRows === 0) {
       throw new NotFoundException('er bestaat geen locatie met deze id');
     }
+  }
+
+  async getLocatiesByVerhaalId(id: number): Promise<LocatieListResponseDto> {
+    const items = await this.db
+      .select(getTableColumns(locaties))
+      .from(verhalen)
+      .innerJoin(locaties, eq(locaties.verhaalId, verhalen.id))
+      .where(eq(verhalen.id, id));
+
+    return { items };
   }
 }

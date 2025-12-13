@@ -2,14 +2,15 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import {
   type DatabaseProvider,
   InjectDrizzle,
-} from 'src/drizzle/drizzle.provider';
+} from '../drizzle/drizzle.provider';
 import {
   CreatePostRequestDto,
+  PostDetailResponseDto,
   PostListResponseDto,
   PostResponseDto,
 } from './post.dto';
 import { eq } from 'drizzle-orm';
-import { posts } from 'src/drizzle/schema';
+import { posts } from '../drizzle/schema';
 
 @Injectable()
 export class PostService {
@@ -52,7 +53,7 @@ export class PostService {
     return { items };
   }
 
-  async getById(id: number): Promise<PostResponseDto> {
+  async getById(id: number): Promise<PostDetailResponseDto> {
     const post = await this.db.query.posts.findFirst({
       columns: {
         id: true,
@@ -75,7 +76,7 @@ export class PostService {
     return post;
   }
 
-  async create(dto: CreatePostRequestDto): Promise<PostResponseDto> {
+  async create(dto: CreatePostRequestDto): Promise<PostDetailResponseDto> {
     const [newPost] = await this.db
       .insert(posts)
       .values({
@@ -90,7 +91,7 @@ export class PostService {
   async updateById(
     id: number,
     { inhoud, datum, locatieId }: CreatePostRequestDto,
-  ): Promise<PostResponseDto> {
+  ): Promise<PostDetailResponseDto> {
     await this.db
       .update(posts)
       .set({ inhoud, datum: new Date(datum), locatieId })
@@ -105,6 +106,22 @@ export class PostService {
     }
   }
 
+  async getPostsFromPersonageID(id: number) {
+    const items = await this.db.query.posts.findMany({
+      columns: {
+        id: true,
+        inhoud: true,
+        isReactie: true,
+        datum: true,
+      },
+      where: eq(posts.personageId, id),
+      with: {
+        locatie: true,
+        personage: true,
+        post: true,
+      },
+    });
 
-  
+    return { items };
+  }
 }

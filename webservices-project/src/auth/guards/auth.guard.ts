@@ -27,24 +27,27 @@ export class AuthGuard implements CanActivate {
     }
     const request = context.switchToHttp().getRequest();
     const token = this.extractTokenFromHeader(request);
+    const personageId = request.headers['personageid'] as string | undefined;
     if (!token) {
       throw new UnauthorizedException('You need to be signed in');
     }
 
     try {
-      // 👇 4
       const payload = await this.authService.verifyJwt(token);
 
-      // 👇 5
-      request.user = { id: payload.sub, email: payload.email };
+      request.user = {
+        id: payload.sub,
+        email: payload.email,
+        personageId: Number(personageId),
+      };
     } catch (err) {
-      // 👇 6
       if (err.name === 'TokenExpiredError') {
         throw new UnauthorizedException('Token has expired');
       } else {
         throw new UnauthorizedException('Invalid authentication token');
       }
     }
+
     return true; // 👈 7
   }
 

@@ -1,80 +1,113 @@
-import { PersonagesResponseDto } from 'src/personage/personage.dto';
-import { IsEmail, IsNotEmpty, IsString, MaxLength, MinLength } from 'class-validator';
+import {
+  IsArray,
+  IsEmail
+} from 'class-validator';
+import { IsString } from 'nestjs-swagger-dto';
 import { Expose } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class UpdateGebruikerRequestDto {
-  @IsString()
-  @IsNotEmpty()
-  @MaxLength(255)
+  @IsString({
+    name: 'username',
+    example: 'johndoe',
+    description: 'De gebruikersnaam van de gebruiker',
+    minLength: 2,
+    maxLength: 32,
+  })
   username: string;
 
-  @IsString()
-  @IsNotEmpty()
+  @IsString({
+    name: 'email',
+    example: 'john.doe@example.com',
+    description: 'Het e-mailadres van de gebruiker',
+  })
   @IsEmail()
   email: string;
-
-  @IsString()
-  @IsNotEmpty()
-  @MaxLength(31)
-  firstName: string;
-
-  @IsString()
-  @IsNotEmpty()
-  @MaxLength(31)
-  lastName: string;
-}
-
-export class GebruikersResponseDto {
-  @IsNotEmpty()
-  id: number;
-}
-
-export class GebruikerListResponseDto {
-  items: PublicUserResponseDto[];
-}
-
-export class GebruikerDetailResponseDto extends GebruikersResponseDto {
-  personages: PersonagesResponseDto[];
 }
 
 export class PublicUserResponseDto {
+  @ApiProperty({
+    example: 1,
+    description: 'De ID van de gebruiker',
+    minimum: 1,
+  })
   @Expose()
   id: number;
+
+  @ApiProperty({
+    example: 'johndoe',
+    description: 'De gebruikersnaam van de gebruiker',
+    minLength: 2,
+    maxLength: 32,
+  })
   @Expose()
   username: string;
+
+  @ApiProperty({
+    example: 'John',
+    description: 'De voornaam van de gebruiker',
+    minLength: 2,
+    maxLength: 64,
+  })
   @Expose()
   firstName: string;
-  @Expose()
-  email: string;
+
+  @ApiProperty({
+    example: 'Doe',
+    description: 'De achternaam van de gebruiker',
+    minLength: 2,
+    maxLength: 64,
+  })
   @Expose()
   lastName: string;
 }
 
+export class GebruikerListResponseDto {
+  @IsArray()
+  items: PublicUserResponseDto[];
+}
+
 export class RegisterGebruikerRequestDto {
-  @IsString()
-  @MinLength(2)
-  @MaxLength(255)
+  @IsString({
+    name: 'username',
+    example: 'johndoe',
+    description: 'De gebruikersnaam van de gebruiker',
+    minLength: 2,
+    maxLength: 32,
+  })
   username: string;
 
-  @IsString()
+  @IsString({
+    name: 'email',
+    example: 'john.doe@hotmail.com',
+    description: 'Het e-mailadres van de gebruiker',
+  })
   @IsEmail()
   email: string;
 
-  @IsString()
-  @MinLength(8)
-  @MaxLength(128)
+  @IsString({
+    name: 'password',
+    example: 'StrongP@ssw0rd!',
+    description: 'Het wachtwoord van de gebruiker',
+    maxLength: 255,
+  })
   password: string;
 
-  @IsString()
-  @MinLength(2)
-  @MaxLength(31)
+  @IsString({
+    name: 'firstName',
+    example: 'John',
+    description: 'De voornaam van de gebruiker',
+    maxLength: 32,
+    minLength: 2,
+  })
   firstName: string;
 
-  @IsString()
-  @MinLength(2)
-  @MaxLength(31)
+  @IsString({
+    name: 'lastName',
+    example: 'Doe',
+    description: 'De achternaam van de gebruiker',
+    maxLength: 32,
+    minLength: 2,
+  })
   lastName: string;
-
-
 }

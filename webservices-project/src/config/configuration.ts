@@ -14,6 +14,7 @@ export default () => ({
     levels: process.env.LOG_LEVELS
       ? (JSON.parse(process.env.LOG_LEVELS) as LogLevel[])
       : ['log', 'error', 'warn'],
+    disabled: process.env.LOG_DISABLED === 'true', // 👈
   },
   auth: {
     maxDelay: parseInt(process.env.AUTH_MAX_DELAY || '5000'),
@@ -60,6 +61,7 @@ export interface CorsConfig {
 
 export interface LogConfig {
   levels: LogLevel[];
+  disabled: boolean;
 }
 
 export interface DatabaseConfig {

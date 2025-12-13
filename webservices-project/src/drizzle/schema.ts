@@ -7,7 +7,7 @@ import {
   boolean,
   date,
   AnyMySqlColumn,
-  mysqlEnum,
+  mysqlEnum
 } from 'drizzle-orm/mysql-core';
 
 import { relations } from 'drizzle-orm';
@@ -22,11 +22,11 @@ export const gebruikers = mysqlTable(
   'gebruikers',
   {
     id: int('id', { unsigned: true }).primaryKey().autoincrement(),
-    username: varchar('name', { length: 31 }).notNull(), //32 is meestal de limiet
+    username: varchar('name', { length: 32 }).notNull(), //32 is meestal de limiet
     email: varchar('email', { length: 255 }).notNull(),
     passwordHash: varchar('password_hash', { length: 255 }).notNull(),
-    firstName: varchar('firstName', { length: 63 }).notNull(), // 64 characters is genoeg voor een voornaam
-    lastName: varchar('lastName', { length: 63 }).notNull(), // 64 characters is genoeg voor een achternaam
+    firstName: varchar('firstName', { length: 64 }).notNull(), // 64 characters is genoeg voor een voornaam
+    lastName: varchar('lastName', { length: 64 }).notNull(), // 64 characters is genoeg voor een achternaam
   },
   (table) => [
     uniqueIndex('idx_username_unique').on(table.username),
@@ -35,8 +35,8 @@ export const gebruikers = mysqlTable(
 );
 export const personages = mysqlTable('personages', {
   id: int('id', { unsigned: true }).primaryKey().autoincrement(),
-  firstName: varchar('firstName', { length: 31 }).notNull(), //32 is meestal de limiet
-  lastName: varchar('lastName', { length: 31 }).notNull(), //langer dan dit gaat geen enkele email zijn
+  firstName: varchar('firstName', { length: 32 }).notNull(),
+  lastName: varchar('lastName', { length: 32 }).notNull(),
   foto: text('foto'), //NIET ACCURAACT: gaat via multer moeten om bestandslocatie te fixen
   bio: text('bio').notNull(),
   userId: int('user_id', { unsigned: true })
@@ -123,7 +123,12 @@ export const locatieRelations = relations(locaties, ({ many, one }) => ({
 
 export const personageRelations = relations(personages, ({ many, one }) => ({
   posts: many(posts),
-  personageRelaties: many(personageRelaties),
+  outgoingRelaties: many(personageRelaties, {
+    relationName: 'vanPersonage',
+  }),
+  incomingRelaties: many(personageRelaties, {
+    relationName: 'naarPersonage',
+  }),
   gebruiker: one(gebruikers, {
     fields: [personages.userId],
     references: [gebruikers.id],

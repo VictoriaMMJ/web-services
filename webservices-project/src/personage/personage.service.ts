@@ -1,20 +1,25 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import {
   CreatePersonageRequestDto,
+  PersonageDetailResponseDto,
   PersonageListResponseDto,
   PersonagesResponseDto,
+  UpdatePersonageRequestDto,
 } from './personage.dto';
 import {
   type DatabaseProvider,
   InjectDrizzle,
 } from '../drizzle/drizzle.provider';
-import { personageRelaties, personages, posts } from 'src/drizzle/schema';
-import { and, eq, getTableColumns } from 'drizzle-orm';
+import { gebruikers, personages, verhalen } from '../drizzle/schema';
+import { eq, getTableColumns } from 'drizzle-orm';
+import { UploadService } from '../upload/upload.service';
+
 @Injectable()
 export class PersonageService {
   constructor(
     @InjectDrizzle()
     private readonly db: DatabaseProvider,
+    private readonly uploadService: UploadService,
   ) { }
   async getAll(): Promise<PersonageListResponseDto> {
     const items = await this.db.query.personages.findMany({
@@ -26,14 +31,21 @@ export class PersonageService {
         bio: true,
       },
       with: {
-        gebruiker: true,
+        gebruiker: {
+          columns: {
+            id: true,
+            username: true,
+            firstName: true,
+            lastName: true,
+          },
+        },
         verhaal: true,
       },
     });
     return { items };
   }
 
-  async getById(id: number): Promise<PersonagesResponseDto> {
+  async getById(id: number): Promise<PersonageDetailResponseDto> {
     const personage = await this.db.query.personages.findFirst({
       columns: {
         id: true,
@@ -44,7 +56,14 @@ export class PersonageService {
       },
       where: eq(personages.id, id),
       with: {
-        gebruiker: true,
+        gebruiker: {
+          columns: {
+            id: true,
+            username: true,
+            firstName: true,
+            lastName: true,
+          },
+        },
         verhaal: true,
       },
     });
@@ -55,7 +74,7 @@ export class PersonageService {
     return personage;
   }
 
-  async create(dto: CreatePersonageRequestDto): Promise<PersonagesResponseDto> {
+  async create(dto: CreatePersonageRequestDto): Promise<PersonageDetailResponseDto> {
     const [newPersonage] = await this.db
       .insert(personages)
       .values(dto)
@@ -65,19 +84,24 @@ export class PersonageService {
   }
   async updateById(
     id: number,
-    {
-      firstName,
-      lastName,
-      foto,
-      bio,
-      verhaalId,
-      userId,
-    }: CreatePersonageRequestDto,
-  ): Promise<PersonagesResponseDto> {
+    { firstName, lastName, foto, bio, verhaalId }: UpdatePersonageRequestDto,
+  ): Promise<PersonageDetailResponseDto> {
+    // Get the old personage to retrieve the old foto filename
+    const oldPersonage = await this.getById(id);
+
+    // If a new foto is provided, delete the old one
+    if (foto && oldPersonage.foto) {
+      await this.uploadService.replaceFile(
+        foto,
+        oldPersonage.foto,
+        './uploads/personages',
+      );
+    }
+
     await this.db
       .update(personages)
       .set({ firstName, lastName, foto, bio, verhaalId })
-      .where(and(eq(personages.id, id), eq(personages.userId, userId)));
+      .where(eq(personages.id, id));
     return this.getById(id);
   }
 
@@ -90,62 +114,26 @@ export class PersonageService {
     }
   }
 
-  async getRelationsFromPersonageID(
-    personageId: number,
+  async getPersonagesByGebruikerId(
+    id: number,
   ): Promise<PersonageListResponseDto> {
     const items = await this.db
       .select(getTableColumns(personages))
-      .from(personageRelaties)
-      .innerJoin(
-        personages,
-        eq(personages.id, personageRelaties.naarPersonageId),
-      )
-      .where(eq(personageRelaties.vanPersonageId, personageId));
-
+      .from(gebruikers)
+      .innerJoin(personages, eq(gebruikers.id, personages.userId))
+      .where(eq(gebruikers.id, id));
     return { items };
   }
 
-  async getPostsFromPersonageID(id: number) {
-    const items = await this.db.query.posts.findMany({
-      where: eq(posts.personageId, id),
-      with: {
-        locatie: true,
-        personage: true,
-        post: true,
-      },
-    });
+  async getPersonagesByVerhaalId(
+    id: number,
+  ): Promise<PersonageListResponseDto> {
+    const items = await this.db
+      .select(getTableColumns(personages))
+      .from(verhalen)
+      .innerJoin(personages, eq(personages.verhaalId, verhalen.id))
+      .where(eq(verhalen.id, id));
 
     return { items };
-  }
-
-  async addRelation(vanId: number, naarId: number) {
-    const exists = await this.db.query.personages.findFirst({
-      where: eq(personages.id, naarId),
-    });
-    if (!exists) {
-      throw new NotFoundException('Doelpersonage bestaat niet');
-    }
-
-    await this.db.insert(personageRelaties).values({
-      vanPersonageId: vanId,
-      naarPersonageId: naarId,
-    });
-
-    return this.getRelationsFromPersonageID(vanId);
-  }
-
-  async deleteRelation(vanId: number, naarId: number) {
-    const [removed] = await this.db
-      .delete(personageRelaties)
-      .where(
-        and(
-          eq(personageRelaties.vanPersonageId, vanId),
-          eq(personageRelaties.naarPersonageId, naarId),
-        ),
-      );
-
-    if (removed.affectedRows === 0) {
-      throw new NotFoundException('Relatie bestaat niet');
-    }
   }
 }

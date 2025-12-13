@@ -1,18 +1,42 @@
-import { Body, Controller, Post, UseInterceptors } from '@nestjs/common';
-import { AuthService } from 'src/auth/auth.service';
+// src/sessions/sessions.controller.ts
+import {
+  Controller,
+  Post,
+  Body,
+  UseInterceptors,
+  HttpStatus,
+  HttpCode,
+} from '@nestjs/common';
+import { AuthService } from '../auth/auth.service';
 import { LoginRequestDto, LoginResponseDto } from './session.dto';
-import { Public } from 'src/auth/decorators/public.decorators';
-import { AuthDelayInterceptor } from 'src/auth/interceptors/authDelay.interceptor';
+import { Public } from '../auth/decorators/public.decorators';
+import { AuthDelayInterceptor } from '../auth/interceptors/authDelay.interceptor';
+import { ApiResponse, ApiTags } from '@nestjs/swagger';
 
+@ApiTags('Sessions')
 @Controller('sessions')
 export class SessionController {
-  constructor(private readonly authService: AuthService) { }
+  constructor(private authService: AuthService) {}
 
-  @UseInterceptors(AuthDelayInterceptor)
-  @Public()
+  @ApiResponse({
+    status: 200,
+    description: 'Login',
+    type: LoginResponseDto,
+  })
+  @ApiResponse({
+    status: 401,
+    description: 'Invalid credentials',
+  })
+  @ApiResponse({
+    status: 400,
+    description: 'Invalid input data',
+  })
   @Post()
-  async signIn(@Body() dto: LoginRequestDto): Promise<LoginResponseDto> {
-    const token = await this.authService.login(dto);
+  @Public()
+  @UseInterceptors(AuthDelayInterceptor)
+  @HttpCode(HttpStatus.OK)
+  async signIn(@Body() loginDto: LoginRequestDto): Promise<LoginResponseDto> {
+    const token = await this.authService.login(loginDto);
     return { token };
   }
 }

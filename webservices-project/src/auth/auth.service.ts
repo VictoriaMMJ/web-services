@@ -1,18 +1,18 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { AuthConfig, ServerConfig } from 'src/config/configuration';
+import { AuthConfig, ServerConfig } from '../config/configuration';
 import * as argon2 from 'argon2';
 import { JwtService } from '@nestjs/jwt';
-import { User } from 'src/type/user';
-import { JWTPayload } from 'src/type/auth';
+import { User } from '../type/user';
+import { JWTPayload } from '../type/auth';
 import {
   type DatabaseProvider,
   InjectDrizzle,
-} from 'src/drizzle/drizzle.provider';
-import { LoginRequestDto } from 'src/session/session.dto';
+} from '../drizzle/drizzle.provider';
+import { LoginRequestDto } from '../session/session.dto';
 import { eq } from 'drizzle-orm';
-import { gebruikers } from 'src/drizzle/schema';
-import { RegisterGebruikerRequestDto } from 'src/gebruiker/gebruiker.dto';
+import { gebruikers } from '../drizzle/schema';
+import { RegisterGebruikerRequestDto } from '../gebruiker/gebruiker.dto';
 
 @Injectable()
 export class AuthService {

@@ -19,9 +19,9 @@ export class DrizzleQueryErrorFilter implements ExceptionFilter {
     // 👇 3
     switch (code) {
       case 'ER_DUP_ENTRY':
-        if (message.includes('idx_place_name_unique')) {
-          throw new ConflictException('A place with this name already exists');
-        } else if (message.includes('idx_user_email_unique')) {
+        if (message.includes('idx_username_unique')) {
+          throw new ConflictException('A user with this name already exists');
+        } else if (message.includes('idx_email_unique')) {
           throw new ConflictException(
             'There is already a user with this email address',
           );
@@ -29,10 +29,22 @@ export class DrizzleQueryErrorFilter implements ExceptionFilter {
           throw new ConflictException('This item already exists');
         }
       case 'ER_NO_REFERENCED_ROW_2':
-        if (message.includes('transactions_user_id')) {
+        if (message.includes('personages_user_id')) {
           throw new NotFoundException('No user with this id exists');
-        } else if (message.includes('transactions_place_id')) {
-          throw new NotFoundException('No place with this id exists');
+        } else if (message.includes('personages_verhaam_id')) {
+          throw new NotFoundException('No story with this id exists');
+        } else if (message.includes('verhalen_maker_id')) {
+          throw new NotFoundException('No user with this id exists');
+        } else if (message.includes('locaties_verhaal_id')) {
+          throw new NotFoundException('No story with this id exists');
+        } else if (message.includes('posts_locatie_id')) {
+          throw new NotFoundException('No location with this id exists');
+        } else if (message.includes('posts_personage_id')) {
+          throw new NotFoundException('No character with this id exists');
+        } else if (message.includes('personageRelaties_van_personage_id')) {
+          throw new NotFoundException('No character with this id exists');
+        } else if (message.includes('personageRelaties_naar_personage_id')) {
+          throw new NotFoundException('No character with this id exists');
         }
         break;
     }

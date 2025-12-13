@@ -9,7 +9,7 @@ import {
   InjectDrizzle,
 } from '../drizzle/drizzle.provider';
 import { eq } from 'drizzle-orm';
-import { gebruikers } from 'src/drizzle/schema';
+import { gebruikers } from '../drizzle/schema';
 import { plainToInstance } from 'class-transformer';
 
 @Injectable()
@@ -54,16 +54,6 @@ export class GebruikerService {
     });
   }
 
-  // async create(
-  //   gebruiker: CreateGebruikerRequestDto,
-  // ): Promise<GebruikersResponseDto> {
-  //   const [newGebruiker] = await this.db
-  //     .insert(gebruikers)
-  //     .values(gebruiker)
-  //     .$returningId();
-
-  //   return this.getById(newGebruiker.id);
-  // }
   async updateById(
     id: number,
     changes: UpdateGebruikerRequestDto,
@@ -85,44 +75,5 @@ export class GebruikerService {
     if (result.affectedRows === 0) {
       throw new NotFoundException('No place with this id exists');
     }
-  }
-
-  async getPersonagesByGebruikerId(id: number) {
-    const gebruiker = await this.db.query.gebruikers.findFirst({
-      where: eq(gebruikers.id, id),
-      with: {
-        personages: {
-          with: {
-            gebruiker: true,
-            verhaal: true,
-          },
-        },
-      },
-    });
-
-    if (!gebruiker) {
-      throw new NotFoundException('Er bestaat geen gebruiker met deze id');
-    }
-
-    return { items: gebruiker.personages };
-  }
-
-  async getVerhalenByGebruikerId(id: number) {
-    const gebruiker = await this.db.query.gebruikers.findFirst({
-      where: eq(gebruikers.id, id),
-      with: {
-        verhalen: {
-          with: {
-            gebruiker: true,
-          },
-        },
-      },
-    });
-
-    if (!gebruiker) {
-      throw new NotFoundException('Er bestaat geen gebruiker met deze id');
-    }
-
-    return { items: gebruiker.verhalen };
   }
 }

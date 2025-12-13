@@ -1,3 +1,3 @@
-import { gebruikers } from 'src/drizzle/schema';
+import { gebruikers } from '../drizzle/schema';
 
 export type User = typeof gebruikers.$inferInsert;

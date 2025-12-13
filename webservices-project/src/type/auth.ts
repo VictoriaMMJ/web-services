@@ -6,5 +6,5 @@ export interface JWTPayload {
 export interface Session {
   id: number;
   email: string;
-  roles: string[];
+  personageId: number;
 }
