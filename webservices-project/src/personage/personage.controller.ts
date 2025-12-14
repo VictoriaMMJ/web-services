@@ -25,7 +25,6 @@ import {
 
 import { PersonageService } from './personage.service';
 import { RelatieService } from './relatie.service';
-import { PostService } from '../post/post.service';
 
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
@@ -33,7 +32,6 @@ import { extname } from 'path';
 import { CurrentPersonage } from '../auth/decorators/currentPersonage.decorator';
 import { CurrentUser } from '../auth/decorators/curentUser.decorator';
 import { type Session } from '../type/auth';
-import { PostListResponseDto } from '../post/post.dto';
 import { UploadService } from '../upload/upload.service';
 
 import { ApiBearerAuth, ApiResponse, ApiTags } from '@nestjs/swagger';
@@ -53,7 +51,6 @@ export class PersonageController {
   constructor(
     private readonly personageService: PersonageService,
     private readonly relatieService: RelatieService,
-    private readonly postService: PostService,
     private readonly uploadService: UploadService,
   ) { }
   @ApiResponse({
@@ -76,19 +73,6 @@ export class PersonageController {
   ): Promise<PersonageDetailResponseDto> {
     const personageId = personage ? personage.id : id;
     return this.personageService.getById(personageId);
-  }
-
-  @ApiResponse({
-    status: 200,
-    description: 'Posts voor personage succesvol opgehaald',
-  })
-  @Get('/:id/posts')
-  async getPostsForSelected(
-    @Param('id', ParseIntPipe) id: number,
-    @CurrentPersonage() personage: { id: number },
-  ): Promise<PostListResponseDto> {
-    const personageId = personage ? personage.id : id;
-    return this.postService.getPostsFromPersonageID(personageId);
   }
 
   @ApiResponse({

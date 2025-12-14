@@ -18,12 +18,11 @@ import { posts } from '../drizzle/schema';
 
 @Injectable()
 export class PostService {
-  //TODO currentupersonage posts
   constructor(
     @InjectDrizzle()
     private readonly db: DatabaseProvider,
   ) { }
-  async getAll(): Promise<PostListResponseDto> {
+  async getAll(personage: number): Promise<PostListResponseDto> {
     const items = await this.db.query.posts.findMany({
       columns: {
         id: true,
@@ -31,24 +30,7 @@ export class PostService {
         isReactie: true,
         datum: true,
       },
-      with: {
-        locatie: true,
-        personage: true,
-        post: true,
-      },
-    });
-    return { items };
-  }
-
-  async getResponses(postid: number): Promise<PostListResponseDto> {
-    const items = await this.db.query.posts.findMany({
-      columns: {
-        id: true,
-        inhoud: true,
-        isReactie: true,
-        datum: true,
-      },
-      where: eq(posts.postId, postid),
+      where: eq(posts.personageId, personage),
       with: {
         locatie: true,
         personage: true,

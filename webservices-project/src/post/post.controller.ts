@@ -39,21 +39,17 @@ export class PostController {
     description: 'Posts succesvol opgehaald',
   })
   @Get()
-  async getAllPosts(): Promise<PostListResponseDto> {
-    return this.postService.getAll();
+  async getAllPosts(
+    @CurrentPersonage() personage: number
+  ): Promise<PostListResponseDto> {
+    return this.postService.getAll(personage);
   }
 
   @ApiResponse({
     status: 200,
     description: 'Reacties op post succesvol opgehaald',
   })
-  @Get()
-  async getResponsesPost(
-    @Param('id', ParseIntPipe) id: number,
-  ): Promise<PostListResponseDto> {
-    return this.postService.getResponses(id);
-  }
-
+  
   @ApiResponse({
     status: 200,
     description: 'Post succesvol opgehaald',
