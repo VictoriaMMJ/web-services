@@ -65,13 +65,6 @@ export class PersonageDetailResponseDto extends PersonagesResponseDto {
 
 export class CreatePersonageRequestDto {
   @IsNumber({
-    name: 'userId',
-    example: 1,
-    description: 'De ID van de gebruiker die dit personage aanmaakt',
-  })
-  userId: number;
-
-  @IsNumber({
     name: 'verhaalId',
     example: 1,
     description: 'De ID van het verhaal waartoe dit personage behoort',
