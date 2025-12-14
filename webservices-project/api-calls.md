@@ -13,11 +13,6 @@
 * DELETE /api/gebruikers/:id <-geimplent
   * gebruiker verwijderen
   
-* GET /api/gebruikers/:id/personages
-  * get personages die geconnecteerd zijn met een bepaalde user
-* GET /api/gebruikers/:id/verhalen 
-  * get verhalen die gemaakt zijn door een bepaalde gebruiker
-
 
 ## Verhaal
 * GET /api/verhalen
@@ -32,8 +27,7 @@
   * verhaal verwijderen
 * GET /api/verhalen/:id/personages
   * get personages die geconnecteerd zijn met een bepaalde verhaal
-* GET /api/verhalen/:id/locaties
-  * get locaties die geconnecteerd zijn met een bepaalde verhaal
+
 
 
 ## Personage
@@ -48,8 +42,6 @@
 * DELETE /api/personages/:id
   * verwijder bepaalde personage
   
-* GET /api/personages/:id/posts
-  * get posts die horen bij een bepaalde personage
 
 
 * GET /api/personages/:id/relaties <- geimplement

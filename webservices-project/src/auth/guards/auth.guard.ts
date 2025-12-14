@@ -38,6 +38,7 @@ export class AuthGuard implements CanActivate {
       request.user = {
         id: payload.sub,
         email: payload.email,
+        roles: payload.roles,
         personageId: Number(personageId),
       };
     } catch (err) {

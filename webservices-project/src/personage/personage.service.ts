@@ -1,18 +1,22 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  ForbiddenException,
+} from '@nestjs/common';
 import {
   CreatePersonageRequestDto,
   PersonageDetailResponseDto,
   PersonageListResponseDto,
-  PersonagesResponseDto,
   UpdatePersonageRequestDto,
 } from './personage.dto';
 import {
   type DatabaseProvider,
   InjectDrizzle,
 } from '../drizzle/drizzle.provider';
-import { gebruikers, personages, verhalen } from '../drizzle/schema';
-import { eq, getTableColumns } from 'drizzle-orm';
+import { personages } from '../drizzle/schema';
+import { and, eq } from 'drizzle-orm';
 import { UploadService } from '../upload/upload.service';
+import { Role } from '../auth/roles';
 
 @Injectable()
 export class PersonageService {
@@ -74,10 +78,13 @@ export class PersonageService {
     return personage;
   }
 
-  async create(dto: CreatePersonageRequestDto): Promise<PersonageDetailResponseDto> {
+  async create(
+    dto: CreatePersonageRequestDto,
+    currentUser: number,
+  ): Promise<PersonageDetailResponseDto> {
     const [newPersonage] = await this.db
       .insert(personages)
-      .values(dto)
+      .values({ ...dto, userId: currentUser })
       .$returningId();
 
     return this.getById(newPersonage.id);
@@ -85,11 +92,19 @@ export class PersonageService {
   async updateById(
     id: number,
     { firstName, lastName, foto, bio, verhaalId }: UpdatePersonageRequestDto,
+    currentUser: number,
+    roles: string[],
   ): Promise<PersonageDetailResponseDto> {
     // Get the old personage to retrieve the old foto filename
     const oldPersonage = await this.getById(id);
 
-    // If a new foto is provided, delete the old one
+    const isAdmin = roles.includes(Role.ADMIN);
+    if (!isAdmin && oldPersonage.gebruiker.id !== currentUser) {
+      throw new ForbiddenException(
+        'Je hebt geen toestemming om dit personage bij te werken',
+      );
+    }
+
     if (foto && oldPersonage.foto) {
       await this.uploadService.replaceFile(
         foto,
@@ -97,43 +112,50 @@ export class PersonageService {
         './uploads/personages',
       );
     }
-
     await this.db
       .update(personages)
       .set({ firstName, lastName, foto, bio, verhaalId })
       .where(eq(personages.id, id));
+
+    // If a new foto is provided, delete the old one
+
     return this.getById(id);
   }
 
-  async deleteById(id: number): Promise<void> {
-    const [verwijderd] = await this.db
-      .delete(personages)
-      .where(eq(personages.id, id));
+  async deleteById(id: number, userId: number, roles: string[]): Promise<void> {
+    const whereCondition = roles.includes(Role.ADMIN)
+      ? eq(personages.id, id)
+      : and(eq(personages.id, id), eq(personages.userId, userId));
+    const [verwijderd] = await this.db.delete(personages).where(whereCondition);
     if (verwijderd.affectedRows === 0) {
       throw new NotFoundException('Er bestaat geen personage met deze id');
     }
   }
 
-  async getPersonagesByGebruikerId(
-    id: number,
-  ): Promise<PersonageListResponseDto> {
-    const items = await this.db
-      .select(getTableColumns(personages))
-      .from(gebruikers)
-      .innerJoin(personages, eq(gebruikers.id, personages.userId))
-      .where(eq(gebruikers.id, id));
-    return { items };
-  }
-
   async getPersonagesByVerhaalId(
     id: number,
   ): Promise<PersonageListResponseDto> {
-    const items = await this.db
-      .select(getTableColumns(personages))
-      .from(verhalen)
-      .innerJoin(personages, eq(personages.verhaalId, verhalen.id))
-      .where(eq(verhalen.id, id));
-
+    const items = await this.db.query.personages.findMany({
+      columns: {
+        id: true,
+        firstName: true,
+        lastName: true,
+        foto: true,
+        bio: true,
+      },
+      where: eq(personages.verhaalId, id),
+      with: {
+        gebruiker: {
+          columns: {
+            id: true,
+            username: true,
+            firstName: true,
+            lastName: true,
+          },
+        },
+        verhaal: true,
+      },
+    });
     return { items };
   }
 }

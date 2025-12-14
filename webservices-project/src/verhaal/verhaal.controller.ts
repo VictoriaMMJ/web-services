@@ -15,13 +15,14 @@ import { PersonageService } from '../personage/personage.service';
 import {
   createVerhaalRequestDto,
   VerhaalDetailResponseDto,
-  VerhaalListResponseDto
+  VerhaalListResponseDto,
 } from './verhaal.dto';
 import { PersonageListResponseDto } from '../personage/personage.dto';
 import { LocatieService } from '../locatie/locatie.service';
-import { LocatieListResponseDto } from '../locatie/locatie.dto';
 
 import { ApiBearerAuth, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { CurrentUser } from '../auth/decorators/curentUser.decorator';
+import { type Session } from '../type/auth';
 
 @ApiTags('Verhalen')
 @ApiBearerAuth()
@@ -45,8 +46,10 @@ export class VerhaalController {
     description: 'Verhalen succesvol opgehaald',
   })
   @Get()
-  async getAllVerhalen(): Promise<VerhaalListResponseDto> {
-    return this.verhaalService.getAll();
+  async getAllVerhalen(
+    @CurrentUser() user: Session,
+  ): Promise<VerhaalListResponseDto> {
+    return this.verhaalService.getAll(user.id, user.roles);
   }
 
   @ApiResponse({
@@ -55,31 +58,22 @@ export class VerhaalController {
   })
   @Get(':id')
   async getVerhaalById(
+    @CurrentUser() user: Session,
     @Param('id', ParseIntPipe) id: number,
   ): Promise<VerhaalDetailResponseDto> {
-    return this.verhaalService.getById(Number(id));
+    return this.verhaalService.getById(id, user.id, user.roles);
   }
 
   @ApiResponse({
     status: 200,
     description: 'Personages van verhaal succesvol opgehaald',
   })
-  @Get('/:id/personages')
+  @Get(':id/personages')
   async getPersonagesFromVerhaal(
+    @CurrentUser() user: Session,
     @Param('id', ParseIntPipe) id: number,
   ): Promise<PersonageListResponseDto> {
     return this.personageService.getPersonagesByVerhaalId(id);
-  }
-
-  @ApiResponse({
-    status: 200,
-    description: 'Locaties van verhaal succesvol opgehaald',
-  })
-  @Get('/:id/locaties')
-  async getLocatiesFromVerhaal(
-    @Param('id', ParseIntPipe) id: number,
-  ): Promise<LocatieListResponseDto> {
-    return this.locatieService.getLocatiesByVerhaalId(id);
   }
 
   @ApiResponse({
@@ -93,9 +87,10 @@ export class VerhaalController {
   @Post()
   @HttpCode(HttpStatus.CREATED)
   async createVerhaal(
+    @CurrentUser() user: Session,
     @Body() dto: createVerhaalRequestDto,
   ): Promise<VerhaalDetailResponseDto> {
-    return this.verhaalService.create(dto);
+    return this.verhaalService.create(user.id, dto);
   }
 
   @ApiResponse({
@@ -109,9 +104,11 @@ export class VerhaalController {
   @Put(':id')
   async updateVerhaal(
     @Param('id', ParseIntPipe) id: number,
+    @CurrentUser() user: Session,
+
     @Body() dto: createVerhaalRequestDto,
   ): Promise<VerhaalDetailResponseDto> {
-    return this.verhaalService.update(id, dto);
+    return this.verhaalService.update(user.id, user.roles, id, dto);
   }
 
   @ApiResponse({
@@ -120,7 +117,11 @@ export class VerhaalController {
   })
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
-  async deleteVerhaal(@Param('id', ParseIntPipe) id: number): Promise<void> {
-    return this.verhaalService.deleteById(id);
+  async deleteVerhaal(
+    @CurrentUser() user: Session,
+
+    @Param('id', ParseIntPipe) id: number,
+  ): Promise<void> {
+    return this.verhaalService.deleteById(id, user.id, user.roles);
   }
 }

@@ -2,6 +2,7 @@ import { drizzle } from 'drizzle-orm/mysql2';
 import * as mysql from 'mysql2/promise';
 import * as schema from './schema';
 import * as argon2 from 'argon2';
+import { Role } from 'auth/role';
 
 const connection = mysql.createPool({
   uri: process.env.DATABASE_URL,
@@ -39,6 +40,7 @@ async function seedGebruikers() {
       passwordHash: await hashPassword('jdww'),
       firstName: 'john',
       lastName: 'doe',
+      roles: [Role.USER],
     },
     {
       id: 2,
@@ -47,6 +49,7 @@ async function seedGebruikers() {
       passwordHash: await hashPassword('janeww'),
       firstName: 'jane',
       lastName: 'doe',
+      roles: [Role.USER],
     },
     {
       id: 3,
@@ -55,6 +58,16 @@ async function seedGebruikers() {
       passwordHash: await hashPassword('jakeww'),
       firstName: 'jake',
       lastName: 'doe',
+      roles: [Role.USER],
+    },
+    {
+      id: 4,
+      username: 'eigenaar',
+      email: 'admin@hotmail.com',
+      passwordHash: await hashPassword('eigenaar'),
+      firstName: 'eigenaar',
+      lastName: 'site',
+      roles: [Role.USER, Role.ADMIN],
     },
   ]);
 

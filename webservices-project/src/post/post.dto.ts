@@ -63,15 +63,10 @@ export class CreatePostRequestDto {
     name: 'locatieId',
     example: 1,
     description: 'De ID van de locatie waaraan deze post is gekoppeld',
+    optional: true,
+    nullable: true,
   })
-  locatieId: number;
-
-  @IsNumber({
-    name: 'personageId',
-    example: 1,
-    description: 'De ID van het personage dat deze post maakt',
-  })
-  personageId: number;
+  locatieId?: number | null;
 
   @IsNumber({
     name: 'postId',
@@ -102,6 +97,30 @@ export class CreatePostRequestDto {
   datum: Date;
 }
 
+export class UpdatePostDto {
+  @IsNumber({
+    name: 'locatieId',
+    example: 1,
+    description: 'De ID van de locatie waaraan deze post is gekoppeld',
+    optional: true,
+    nullable: true,
+  })
+  locatieId?: number | null;
+
+  @IsString({
+    description: 'De inhoud van de post',
+    name: 'inhoud',
+  })
+  inhoud: string;
+
+  @IsDate({
+    description: 'De datum van de post',
+    name: 'datum',
+    format: 'date-time',
+  })
+  datum: Date;
+}
+
 export class PostListResponseDto {
   @ApiProperty({
     type: () => [PostResponseDto],
@@ -109,8 +128,6 @@ export class PostListResponseDto {
   })
   items: PostResponseDto[];
 }
-
-
 
 //TODO Query pagina's maken
 // enum toevoegen voor relationtypes

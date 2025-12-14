@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  ForbiddenException,
+} from '@nestjs/common';
 import {
   type DatabaseProvider,
   InjectDrizzle,
@@ -7,13 +11,14 @@ import {
   CreatePostRequestDto,
   PostDetailResponseDto,
   PostListResponseDto,
-  PostResponseDto,
+  UpdatePostDto,
 } from './post.dto';
 import { eq } from 'drizzle-orm';
 import { posts } from '../drizzle/schema';
 
 @Injectable()
 export class PostService {
+  //TODO currentupersonage posts
   constructor(
     @InjectDrizzle()
     private readonly db: DatabaseProvider,
@@ -76,11 +81,15 @@ export class PostService {
     return post;
   }
 
-  async create(dto: CreatePostRequestDto): Promise<PostDetailResponseDto> {
+  async create(
+    dto: CreatePostRequestDto,
+    personageId: number,
+  ): Promise<PostDetailResponseDto> {
     const [newPost] = await this.db
       .insert(posts)
       .values({
         ...dto,
+        personageId,
         datum: new Date(dto.datum),
       })
       .$returningId();
@@ -90,8 +99,23 @@ export class PostService {
 
   async updateById(
     id: number,
-    { inhoud, datum, locatieId }: CreatePostRequestDto,
+    personageId: number,
+    { inhoud, datum, locatieId }: UpdatePostDto,
   ): Promise<PostDetailResponseDto> {
+    const post = await this.db.query.posts.findFirst({
+      where: eq(posts.id, id),
+    });
+
+    if (!post) {
+      throw new NotFoundException('Geen post met deze ID');
+    }
+
+    if (post.personageId !== personageId) {
+      throw new ForbiddenException(
+        'Je hebt geen toestemming om deze post bij te werken',
+      );
+    }
+
     await this.db
       .update(posts)
       .set({ inhoud, datum: new Date(datum), locatieId })
@@ -99,11 +123,22 @@ export class PostService {
     return this.getById(id);
   }
 
-  async deleteById(id: number): Promise<void> {
-    const [verwijderd] = await this.db.delete(posts).where(eq(posts.id, id));
-    if (verwijderd.affectedRows === 0) {
-      throw new NotFoundException('Geen posts met deze ID');
+  async deleteById(id: number, personageId: number): Promise<void> {
+    const post = await this.db.query.posts.findFirst({
+      where: eq(posts.id, id),
+    });
+
+    if (!post) {
+      throw new NotFoundException('Geen post met deze ID');
     }
+
+    if (post.personageId !== personageId) {
+      throw new ForbiddenException(
+        'Je hebt geen toestemming om deze post te verwijderen',
+      );
+    }
+
+    await this.db.delete(posts).where(eq(posts.id, id));
   }
 
   async getPostsFromPersonageID(id: number) {

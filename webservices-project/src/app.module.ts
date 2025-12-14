@@ -15,6 +15,7 @@ import { APP_GUARD } from '@nestjs/core';
 import { AuthGuard } from './auth/guards/auth.guard';
 import { LocatieModule } from './locatie/locatie.module';
 import { VerhaalModule } from './verhaal/verhaal.module';
+import { RolesGuard } from './auth/guards/roles.guard';
 
 @Module({
   imports: [
@@ -38,6 +39,7 @@ import { VerhaalModule } from './verhaal/verhaal.module';
       provide: APP_GUARD,
       useClass: AuthGuard, // 👈
     },
+    { provide: APP_GUARD, useClass: RolesGuard },
   ],
 })
 export class AppModule implements NestModule {

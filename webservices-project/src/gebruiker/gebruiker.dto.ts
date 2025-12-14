@@ -1,7 +1,4 @@
-import {
-  IsArray,
-  IsEmail
-} from 'class-validator';
+import { IsArray, IsEmail } from 'class-validator';
 import { IsString } from 'nestjs-swagger-dto';
 import { Expose } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';

@@ -14,7 +14,9 @@ export async function createTestApp(): Promise<INestApplication> {
     imports: [AppModule],
   }).compile();
 
-  const app = moduleFixture.createNestApplication();
+  const app = moduleFixture.createNestApplication({
+    logger: false, // Disable logging in tests
+  });
   app.setGlobalPrefix('api');
   app.useGlobalFilters(new DrizzleQueryErrorFilter());
   app.useGlobalFilters(new HttpExceptionFilter());

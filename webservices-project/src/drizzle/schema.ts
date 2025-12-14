@@ -7,7 +7,7 @@ import {
   boolean,
   date,
   AnyMySqlColumn,
-  mysqlEnum
+  mysqlEnum, json
 } from 'drizzle-orm/mysql-core';
 
 import { relations } from 'drizzle-orm';
@@ -27,6 +27,7 @@ export const gebruikers = mysqlTable(
     passwordHash: varchar('password_hash', { length: 255 }).notNull(),
     firstName: varchar('firstName', { length: 64 }).notNull(), // 64 characters is genoeg voor een voornaam
     lastName: varchar('lastName', { length: 64 }).notNull(), // 64 characters is genoeg voor een achternaam
+    roles: json('roles').notNull(),
   },
   (table) => [
     uniqueIndex('idx_username_unique').on(table.username),

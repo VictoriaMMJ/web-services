@@ -7,6 +7,8 @@ import {
   Delete,
   Post,
   UseGuards,
+  HttpCode,
+  HttpStatus,
 } from '@nestjs/common';
 import {
   GebruikerListResponseDto,
@@ -60,6 +62,10 @@ export class GebruikerController {
     status: 200,
     description: 'Gebruiker succesvol opgehaald',
   })
+  @ApiResponse({
+    status: 400,
+    description: 'Slechte id',
+  })
   @Get(':id')
   @UseGuards(CheckUserAccessGuard)
   async getGebruikerById(
@@ -68,34 +74,6 @@ export class GebruikerController {
   ): Promise<PublicUserResponseDto> {
     const userId = id === 'me' ? user.id : id;
     return this.gebruikerService.getById(userId);
-  }
-
-  @ApiResponse({
-    status: 200,
-    description: 'Personages van gebruiker succesvol opgehaald',
-  })
-  @Get(':id/personages')
-  @UseGuards(CheckUserAccessGuard)
-  async getPersonagesByGebruikerId(
-    @Param('id', ParseUserIdPipe) id: 'me' | number,
-    @CurrentUser() user: Session,
-  ) {
-    const userId = id === 'me' ? user.id : id;
-    return this.personageService.getPersonagesByGebruikerId(userId);
-  }
-
-  @ApiResponse({
-    status: 200,
-    description: 'Verhalen van gebruiker succesvol opgehaald',
-  })
-  @Get(':id/verhalen')
-  @UseGuards(CheckUserAccessGuard)
-  async getVerhalenByGebruikerId(
-    @Param('id', ParseUserIdPipe) id: 'me' | number,
-    @CurrentUser() user: Session,
-  ) {
-    const userId = id === 'me' ? user.id : id;
-    return this.verhaalService.getVerhalenByGebruikerId(userId);
   }
 
   @ApiResponse({
@@ -140,6 +118,7 @@ export class GebruikerController {
     status: 204,
     description: 'Gebruiker succesvol verwijderd',
   })
+  @HttpCode(HttpStatus.NO_CONTENT)
   @Delete(':id')
   @UseGuards(CheckUserAccessGuard) // 👈
   async deleteUserById(

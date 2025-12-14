@@ -13,11 +13,13 @@ import {
 import {
   CreatePostRequestDto,
   PostDetailResponseDto,
-  PostListResponseDto
+  PostListResponseDto,
+  UpdatePostDto,
 } from './post.dto';
 import { PostService } from './post.service';
 
 import { ApiBearerAuth, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { CurrentPersonage } from '../auth/decorators/currentPersonage.decorator';
 
 @ApiTags('Posts')
 @ApiBearerAuth()
@@ -73,9 +75,10 @@ export class PostController {
   })
   @Post()
   async createPost(
+    @CurrentPersonage() personage: { id: number },
     @Body() dto: CreatePostRequestDto,
   ): Promise<PostDetailResponseDto> {
-    return this.postService.create(dto);
+    return this.postService.create(dto, personage.id);
   }
 
   @ApiResponse({
@@ -89,9 +92,10 @@ export class PostController {
   @Put(':id')
   async updatePost(
     @Param('id', ParseIntPipe) id: number,
-    @Body() dto: CreatePostRequestDto,
+    @Body() dto: UpdatePostDto,
+    @CurrentPersonage() personage: { id: number },
   ): Promise<PostDetailResponseDto> {
-    return this.postService.updateById(Number(id), dto);
+    return this.postService.updateById(id, personage.id, dto);
   }
   @ApiResponse({
     status: 204,
@@ -99,7 +103,10 @@ export class PostController {
   })
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
-  async deletePost(@Param('id', ParseIntPipe) id: number): Promise<void> {
-    return this.postService.deleteById(Number(id));
+  async deletePost(
+    @CurrentPersonage() personage: { id: number },
+    @Param('id', ParseIntPipe) id: number,
+  ): Promise<void> {
+    return this.postService.deleteById(id, personage.id);
   }
 }

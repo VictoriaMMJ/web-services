@@ -3,14 +3,14 @@ import {
   type DatabaseProvider,
   InjectDrizzle,
 } from '../drizzle/drizzle.provider';
-import { gebruikers, verhalen } from '../drizzle/schema';
+import { verhalen } from '../drizzle/schema';
 import {
   createVerhaalRequestDto,
   VerhaalDetailResponseDto,
   VerhaalListResponseDto,
-  VerhaalResponseDto,
 } from './verhaal.dto';
-import { and, eq, getTableColumns } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
+import { Role } from '../auth/roles';
 
 @Injectable()
 export class VerhaalService {
@@ -19,7 +19,10 @@ export class VerhaalService {
     private readonly db: DatabaseProvider,
   ) { }
 
-  async getAll(): Promise<VerhaalListResponseDto> {
+  async getAll(
+    userId: number,
+    roles: string[],
+  ): Promise<VerhaalListResponseDto> {
     const items = await this.db.query.verhalen.findMany({
       columns: {
         id: true,
@@ -27,6 +30,9 @@ export class VerhaalService {
         omschrijving: true,
         isPrive: true,
       },
+      where: roles.includes(Role.ADMIN)
+        ? undefined
+        : eq(verhalen.makerId, userId),
       with: {
         gebruiker: {
           columns: {
@@ -41,7 +47,14 @@ export class VerhaalService {
     return { items };
   }
 
-  async getById(id: number): Promise<VerhaalDetailResponseDto> {
+  async getById(
+    id: number,
+    userid: number,
+    roles: string[],
+  ): Promise<VerhaalDetailResponseDto> {
+    const whereCondition = roles.includes(Role.ADMIN)
+      ? eq(verhalen.id, id)
+      : and(eq(verhalen.id, id), eq(verhalen.makerId, userid));
     const verhaal = await this.db.query.verhalen.findFirst({
       columns: {
         id: true,
@@ -49,8 +62,17 @@ export class VerhaalService {
         omschrijving: true,
         isPrive: true,
       },
-      where: eq(verhalen.id, id),
-      with: { gebruiker: true },
+      where: whereCondition,
+      with: {
+        gebruiker: {
+          columns: {
+            id: true,
+            username: true,
+            firstName: true,
+            lastName: true,
+          },
+        },
+      },
     });
     if (!verhaal) {
       throw new NotFoundException('Verhaal not found');
@@ -58,41 +80,44 @@ export class VerhaalService {
     return verhaal;
   }
 
-  async create(dto: createVerhaalRequestDto): Promise<VerhaalDetailResponseDto> {
+  async create(
+    userId: number,
+    dto: createVerhaalRequestDto,
+  ): Promise<VerhaalDetailResponseDto> {
     const [newVerhaal] = await this.db
       .insert(verhalen)
-      .values(dto)
+      .values({ ...dto, makerId: userId })
       .$returningId();
-    return this.getById(newVerhaal.id);
+    return this.getById(newVerhaal.id, userId, [Role.USER]);
   }
 
   async update(
+    userId: number,
+    roles: string[],
     id: number,
-    { titel, omschrijving, isPrive, makerId }: createVerhaalRequestDto,
+    dto: createVerhaalRequestDto,
   ): Promise<VerhaalDetailResponseDto> {
+    const whereCondition = roles.includes(Role.ADMIN)
+      ? eq(verhalen.id, id)
+      : and(eq(verhalen.id, id), eq(verhalen.makerId, userId));
     await this.db
       .update(verhalen)
-      .set({ titel, omschrijving, isPrive })
-      .where(and(eq(verhalen.id, id), eq(verhalen.makerId, makerId)));
-    return this.getById(id);
+      .set({
+        titel: dto.titel,
+        omschrijving: dto.omschrijving,
+        isPrive: dto.isPrive,
+      })
+      .where(whereCondition);
+    return this.getById(id, userId, roles);
   }
 
-  async deleteById(id: number): Promise<void> {
-    const [verwijderd] = await this.db
-      .delete(verhalen)
-      .where(eq(verhalen.id, id));
+  async deleteById(id: number, userId: number, roles: string[]): Promise<void> {
+    const whereCondition = roles.includes(Role.ADMIN)
+      ? eq(verhalen.id, id)
+      : and(eq(verhalen.id, id), eq(verhalen.makerId, userId));
+    const [verwijderd] = await this.db.delete(verhalen).where(whereCondition);
     if (verwijderd.affectedRows === 0) {
       throw new NotFoundException('Er bestaat geen verhaal met deze id');
     }
-  }
-
-  async getVerhalenByGebruikerId(id: number): Promise<VerhaalListResponseDto> {
-    const items = await this.db
-      .select(getTableColumns(verhalen))
-      .from(gebruikers)
-      .innerJoin(verhalen, eq(verhalen.makerId, gebruikers.id))
-      .where(eq(gebruikers.id, id));
-
-    return { items };
   }
 }

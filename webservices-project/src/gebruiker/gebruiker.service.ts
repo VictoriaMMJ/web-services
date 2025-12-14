@@ -73,7 +73,7 @@ export class GebruikerService {
       .where(eq(gebruikers.id, id));
 
     if (result.affectedRows === 0) {
-      throw new NotFoundException('No place with this id exists');
+      throw new NotFoundException('No gebruiker with this id exists');
     }
   }
 }

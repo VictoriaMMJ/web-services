@@ -2,9 +2,10 @@ import {
   Injectable,
   CanActivate,
   ExecutionContext,
-  NotFoundException,
   UnauthorizedException,
+  ForbiddenException,
 } from '@nestjs/common';
+import { Role } from '../../auth/roles';
 
 @Injectable()
 export class CheckUserAccessGuard implements CanActivate {
@@ -16,12 +17,12 @@ export class CheckUserAccessGuard implements CanActivate {
       throw new UnauthorizedException('You need to be signed in');
     }
 
-    const { id: userId } = request.user;
+    const { id: userId, roles } = request.user;
     const id = request.params.id;
 
     // 👇 2
-    if (id !== 'me' && id !== String(userId)) {
-      throw new NotFoundException('No user with this id exists');
+    if (id !== 'me' && id !== String(userId) && !roles.includes(Role.ADMIN)) {
+      throw new ForbiddenException('No gebruiker with this id exists');
     }
 
     return true;

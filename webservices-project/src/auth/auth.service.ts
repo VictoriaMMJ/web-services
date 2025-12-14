@@ -13,6 +13,7 @@ import { LoginRequestDto } from '../session/session.dto';
 import { eq } from 'drizzle-orm';
 import { gebruikers } from '../drizzle/schema';
 import { RegisterGebruikerRequestDto } from '../gebruiker/gebruiker.dto';
+import { Role } from './roles';
 
 @Injectable()
 export class AuthService {
@@ -39,6 +40,7 @@ export class AuthService {
     return this.jwtService.sign({
       sub: user.id,
       email: user.email,
+      roles: user.roles,
     });
   }
   async verifyJwt(token: string): Promise<JWTPayload> {
@@ -89,6 +91,7 @@ export class AuthService {
         lastName,
         email,
         passwordHash: passwordHash,
+        roles: [Role.USER]
       })
       .$returningId();
 

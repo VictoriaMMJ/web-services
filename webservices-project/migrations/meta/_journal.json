@@ -36,6 +36,13 @@
       "when": 1763387571711,
       "tag": "0004_bizarre_loki",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1765651765305,
+      "tag": "0005_sticky_inhumans",
+      "breakpoints": true
     }
   ]
 }

@@ -6,16 +6,18 @@ import {
   HttpCode,
   HttpStatus,
   Param,
+  ParseIntPipe,
   Post,
   Put,
 } from '@nestjs/common';
 import { LocatieService } from './locatie.service';
-import { ParseUserIdPipe } from '../auth/pipes/parseUserId.pipe';
 import {
   createLocatieRequestDto,
   LocatieDetailResponseDto,
 } from './locatie.dto';
 import { ApiBearerAuth, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { CurrentUser } from '../auth/decorators/curentUser.decorator';
+import { type Session } from '../type/auth';
 
 @ApiTags('Locaties')
 @ApiBearerAuth()
@@ -38,7 +40,7 @@ export class LocatieController {
   })
   @Get(':id')
   async getLocatieById(
-    @Param('id', ParseUserIdPipe) id: number,
+    @Param('id', ParseIntPipe) id: number,
   ): Promise<LocatieDetailResponseDto> {
     return this.locatieService.getById(id);
   }
@@ -56,8 +58,9 @@ export class LocatieController {
   @HttpCode(HttpStatus.CREATED)
   async createLocatie(
     @Body() dto: createLocatieRequestDto,
+    @CurrentUser() currentUser: Session,
   ): Promise<LocatieDetailResponseDto> {
-    return this.locatieService.create(dto);
+    return this.locatieService.create(dto, currentUser.id, currentUser.roles);
   }
 
   @ApiResponse({
@@ -71,10 +74,16 @@ export class LocatieController {
   })
   @Put(':id')
   async updateLocatie(
-    @Param('id', ParseUserIdPipe) id: number,
+    @Param('id', ParseIntPipe) id: number,
     @Body() dto: createLocatieRequestDto,
+    @CurrentUser() currentUser: Session,
   ): Promise<LocatieDetailResponseDto> {
-    return this.locatieService.updateById(id, dto);
+    return this.locatieService.updateById(
+      id,
+      dto,
+      currentUser.id,
+      currentUser.roles,
+    );
   }
 
   @ApiResponse({
@@ -83,7 +92,14 @@ export class LocatieController {
   })
   @HttpCode(HttpStatus.NO_CONTENT)
   @Delete(':id')
-  async deleteLocatie(@Param('id', ParseUserIdPipe) id: number): Promise<void> {
-    return this.locatieService.deleteById(id);
+  async deleteLocatie(
+    @Param('id', ParseIntPipe) id: number,
+    @CurrentUser() currentUser: Session,
+  ): Promise<void> {
+    return this.locatieService.deleteById(
+      id,
+      currentUser.id,
+      currentUser.roles,
+    );
   }
 }

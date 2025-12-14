@@ -31,6 +31,8 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
 import { extname } from 'path';
 import { CurrentPersonage } from '../auth/decorators/currentPersonage.decorator';
+import { CurrentUser } from '../auth/decorators/curentUser.decorator';
+import { type Session } from '../type/auth';
 import { PostListResponseDto } from '../post/post.dto';
 import { UploadService } from '../upload/upload.service';
 
@@ -73,7 +75,7 @@ export class PersonageController {
     @Param('id', ParseIntPipe) id: number,
   ): Promise<PersonageDetailResponseDto> {
     const personageId = personage ? personage.id : id;
-    return this.personageService.getById(Number(personageId));
+    return this.personageService.getById(personageId);
   }
 
   @ApiResponse({
@@ -171,18 +173,24 @@ export class PersonageController {
   async createPersonage(
     @UploadedFile() file: Express.Multer.File | undefined,
     @Body() createPersonageDto: CreatePersonageRequestDto,
+    @CurrentUser() currentUser: Session,
   ): Promise<PersonageDetailResponseDto> {
-    const validation = this.uploadService.validateFile(file, {
-      destination: './uploads/personages',
-      allowedMimes: ['image/jpeg', 'image/png', 'image/webp'],
-      maxFileSize: 5 * 1024 * 1024, // 5MB
-    });
+    // Validate and set foto only when a file is provided; allow null otherwise
+    if (file) {
+      const validation = this.uploadService.validateFile(file, {
+        destination: './uploads/personages',
+        allowedMimes: ['image/jpeg', 'image/png', 'image/webp'],
+        maxFileSize: 5 * 1024 * 1024, // 5MB
+      });
 
-    if (!validation.valid) {
-      throw new BadRequestException(validation.error);
+      if (!validation.valid) {
+        throw new BadRequestException(validation.error);
+      }
+      createPersonageDto.foto = file.filename;
+    } else {
+      createPersonageDto.foto = null;
     }
-    createPersonageDto.foto = file!.filename;
-    return this.personageService.create(createPersonageDto);
+    return this.personageService.create(createPersonageDto, currentUser.id);
   }
 
   @ApiResponse({
@@ -210,11 +218,19 @@ export class PersonageController {
     @Param('id', ParseIntPipe) id: number,
     @UploadedFile() file: Express.Multer.File | undefined,
     @Body() updatePersonageDto: UpdatePersonageRequestDto,
+    @CurrentUser() currentUser: Session,
   ): Promise<PersonageDetailResponseDto> {
     if (file) {
       updatePersonageDto.foto = file.filename;
+    } else {
+      updatePersonageDto.foto = null;
     }
-    return this.personageService.updateById(id, updatePersonageDto);
+    return this.personageService.updateById(
+      id,
+      updatePersonageDto,
+      currentUser.id,
+      currentUser.roles,
+    );
   }
 
   @ApiResponse({
@@ -223,8 +239,15 @@ export class PersonageController {
   })
   @HttpCode(HttpStatus.NO_CONTENT)
   @Delete(':id')
-  async deletePersonage(@Param('id', ParseIntPipe) id: number): Promise<void> {
-    return this.personageService.deleteById(Number(id));
+  async deletePersonage(
+    @Param('id', ParseIntPipe) id: number,
+    @CurrentUser() currentUser: Session,
+  ): Promise<void> {
+    return this.personageService.deleteById(
+      id,
+      currentUser.id,
+      currentUser.roles,
+    );
   }
 
   // get relaties
