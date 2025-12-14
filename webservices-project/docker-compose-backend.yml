@@ -10,7 +10,7 @@ services:
       PORT: '3000'
       CORS_ORIGINS: '["http://localhost:5173", "http://localhost"]' 
       CORS_MAX_AGE: 10800
-      DATABASE_URL: mysql://devusr:devpwd@host.docker.internal:3307/site
+      DATABASE_URL: mysql://407864vm:u9XebAcpPn0obbVRLrytNhRiiatsCURk@vichogent.be:41260/407864vm
       AUTH_JWT_SECRET: eensuperveiligsecretvoorindevelopment
     ports:
       - '3000:3000'
