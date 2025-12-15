@@ -20,8 +20,8 @@ import { PostService } from './post.service';
 
 import { ApiBearerAuth, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CurrentPersonage } from '../auth/decorators/currentPersonage.decorator';
-import { CurrentUser } from 'src/auth/decorators/curentUser.decorator';
-import { type Session } from 'src/type/auth';
+import { CurrentUser } from '../auth/decorators/curentUser.decorator';
+import { type Session } from '../type/auth';
 
 @ApiTags('Posts')
 @ApiBearerAuth()

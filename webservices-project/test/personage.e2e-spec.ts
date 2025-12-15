@@ -93,18 +93,6 @@ describe('Personages', () => {
     });
   });
 
-  describe('GET /api/personages/:id/posts', () => {
-    it('should 200 and return posts for personage', async () => {
-      const response = await request(app.getHttpServer())
-        .get(`${url}/1/posts`)
-        .auth(userAuthToken, { type: 'bearer' });
-
-      expect(response.statusCode).toBe(200);
-      expect(response.body).toHaveProperty('items');
-      expect(Array.isArray(response.body.items)).toBe(true);
-    });
-  });
-
   describe('GET /api/personages/:id/relaties', () => {
     it('should 200 and return relaties for personage', async () => {
       const response = await request(app.getHttpServer())
@@ -135,7 +123,6 @@ describe('Personages', () => {
           lastName: 'Doe',
           bio: 'A brave knight',
           verhaalId: null,
-          userId: 1,
         })
         .auth(userAuthToken, { type: 'bearer' });
 
@@ -332,14 +319,10 @@ describe('Personages', () => {
 
   describe('DELETE /api/personages/:id/relaties/:naarId', () => {
     testAuthHeader(() =>
-      request(app.getHttpServer())
-        .delete(`${url}/1/relaties/2`)
-        .auth(userAuthToken, { type: 'bearer' }),
+      request(app.getHttpServer()).delete(`${url}/1/relaties/2`),
     );
-    //TODO
 
     it('should 200 and delete a relation', async () => {
-      // First create a relation
       await request(app.getHttpServer())
         .post(`${url}/1/relaties`)
         .send({

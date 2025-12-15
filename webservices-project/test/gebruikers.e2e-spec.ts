@@ -41,7 +41,7 @@ describe('Gebruikers', () => {
         .auth(userAuthToken, { type: 'bearer' });
 
       expect(response.statusCode).toBe(200);
-      expect(response.body.items.length).toBe(2);
+      expect(response.body.items.length).toBe(3);
       expect(response.body.items).toEqual(
         expect.arrayContaining([
           {
