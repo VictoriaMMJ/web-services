@@ -5,6 +5,6 @@ export const CurrentPersonage = createParamDecorator(
     const request = ctx.switchToHttp().getRequest();
     const user = request.user ?? {};
     const activePersonageId = user.personageId;
-    return activePersonageId ? { id: Number(activePersonageId) } : null;
+    return activePersonageId ? Number(activePersonageId) : null;
   },
 );

@@ -39,6 +39,7 @@ export class PostService {
         post: true,
       },
     });
+    console.log(personage);
     return { items };
   }
 
