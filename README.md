@@ -1,4 +1,4 @@
-# Examenopdracht Front-end Web Development & Web Services
+# Examenopdracht Web Services
 
 
 - Student: VICTORIA MADRUGA MONTEIRO JORGE
@@ -14,27 +14,6 @@ Ik verwacht dat volgende software reeds geïnstalleerd is:
 - [pnpm](https://pnpm.io)
 - [MySQL Community Server](https://dev.mysql.com/downloads/mysql/)
 
-## Front-end
-
-
-
-Maak ook een .env bestand aan in frontend, met het volgende erin:
-
-VITE_API_URL='http://localhost:3000/api'
-
-const baseUrl = import.meta.env.VITE_API_URL;
-
-> Schrijf hier hoe we de applicatie starten (.env bestanden aanmaken, commando's om uit te voeren...)
-
-
-
-## Opstarten
-
-
-
-## Testen
-
-> Schrijf hier hoe we de testen uitvoeren (.env bestanden aanmaken, commando's om uit te voeren...)
 
 ## Back-end
 

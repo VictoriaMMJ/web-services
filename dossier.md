@@ -1,12 +1,5 @@
 # Dossier
 
-> **Instructies:**
->
-> - Vul dit dossier volledig in en zorg ervoor dat alle links correct zijn
-> - In het geval je slechts één olod volgt, verwijder alle inhoud omtrent het andere olod uit dit document
-> - Lees [Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet) om te weten hoe een Markdown-bestand opgemaakt moet worden
-> - Verwijder alle instructies (lijnen die starten met >) wanneer je klaar bent
-
 ## 📋 Studentgegevens
 
 - **Student:** Victoria Madruga Monteiro Jorge
@@ -14,92 +7,94 @@
 - **E-mailadres:** <victoria.madrugamonteirojorge@student.hogent.be>
 - **GitHub repository:** <https://github.com/HOGENT-frontendweb/frontendweb-2526-madrugamonteirojorgevictoria>
 - **Online versies:**
-  - **Back-end:** <LINK_NAAR_ONLINE_BACKEND>
-  - **Front-end:** <LINK_NAAR_ONLINE_FRONTEND>
+  - **Back-end:** <https://frontendweb-2526.onrender.com/docs>
 - **Demo:** <LINK_NAAR_DEMO_VIDEO>
 
 ## 🔐 Logingegevens
 
-> **Instructies:**
->
-> - Vul de logingegevens in voor test accounts.
-> - Zorg ervoor dat deze accounts representatieve data bevatten.
-> - Voeg hieronder eventueel extra accounts toe voor administrators of andere rollen.
 
 ### Lokale omgeving
 
-- **E-mailadres**: <test@example.com>
-- **Wachtwoord**: testpassword
-- **Rol**: admin/user
+- **E-mailadres**: <test.user@hotmail.com>
+- **Wachtwoord**: userWachtwoord
+- **Rol**: user
+
+- **E-mailadres**: <test2.user@hotmail.com>
+- **Wachtwoord**: userWachtwoord
+- **Rol**: user
+
+- **E-mailadres**: <admin@hotmail.com>
+- **Wachtwoord**: eigenaar
+- **Rol**: admin
 
 ### Online omgeving
 
-- **E-mailadres**: <test@example.com>
-- **Wachtwoord**: testpassword
-- **Rol**: admin/user
+- **E-mailadres**: <test.user@hotmail.com>
+- **Wachtwoord**: user
+- **Rol**: user
+
+- **E-mailadres**: <test2.user@hotmail.com>
+- **Wachtwoord**: user
+- **Rol**: user
+
+- **E-mailadres**: <admin@hotmail.com>
+- **Wachtwoord**: eigenaar
+- **Rol**: admin
 
 ## 📖 Projectbeschrijving
 
-> **Instructie:** Beschrijf hier duidelijk en beknopt waarover jouw project gaat. Wat is het doel? Wie is de doelgroep? Welke functionaliteiten biedt het?
+Het doel van mijn project is om een soort sociale media te maken voor personages die gebruikers aanmaken. Het doelgroep zijn mensen die met hun personages een collaboratieve verhaal willen maken. Elke gebruiker heeft de mogelijkheid om meerdere personages te maken. Een personage gaat een profiel hebben, waar posts op staan dat ze geschreven hebben. Deze personages kunnen dan gelinkt worden aan een verhaal, ze kunnen reageren op elkaars posts en kunnen hun relaties aanpassen met andere personage.
 
-[Beschrijf hier je project...]
 
-> **Instructie:** Voeg hier een afbeelding van jouw ERD toe en licht de belangrijkste entiteiten en relaties kort toe.
+![ERD](https://kroki.io/erd/svg/eNptkcFugzAMhu9-CqTdQBz6DpOmSTugatql6sGAB9lCjJJA1bevQ4BmaJfE_vFvfw6XN6rtpH7JXiHvtvj9FWhApWFXnEEc4IZN72_MtoVZzkULEsXQsiaASyXlbLAjaTlusbT8z_LNnqFWDEU6vJjJ9ohaQmnHzodOckmuTM9TC8qdCRuvCFr00wCF5gYlDeZ0ZrHaUqwz6VB6lTFoqrRYkGwq2Fj5eR8pdPiKVALz5PPKkwYeXNNb9TMr0wlbZdVMUAwY1xHrR8QT6xN0eYCaEme6N8BLFknZuF6NDnayLC_LU7b_ueTDqSzzLDwYhCNNDyWHt4CjEEfsKqyrH9x_5XXHXTxSBqJF2wrhAQob2OU=)
 
-![ERD](https://kroki.io/erd/svg/eNp1UUFuhDAMvPsVSL2BOOwfKlWVekBV1cuKgwEX3EKCksCqv69DIJui9pI4w3g8Hq5P1JiFv8jUkPdH_fwINCGPEBGrECe4YTu4m9amg1XODfMQhRKulTC1wp5EbT5qUfuL_aGdhoY1EPekbDvgPJOCInVRrGQGxFFKEdfWeV255M1q0EsHVpQddOiWCYpRt-jYDyzS6cXekhp8pdFTaxmBqkrJYs6kgAnMt--ZROBFnNX_yr8Hu-LybtyxoxH0JBsa_lxZ9cC2MrwSFBOGPb1w8C6t9y22nBpKOtNAAB6ysIZWduDZQrSd5WV5yeK_TT5cyjLPfJLgj_R5opyCgjMQRkQUfDA75uWSZ6Ts6ZwG_Ib3GCJ4XsSb3rCDCD-A1e7c)
+Gebruiker: De gebruiker waarmee je ingelogt bent.
 
-[Korte toelichting bij het ERD...]
+Verhaal: De verhaal die een gebruiker heeft aangemaakt. Hiermee kan je meerdere personages aan elkaar linken.
+
+Locatie: De locaties die binnen een bepaalde verhaal voorkomen. 
+
+Personage: De personage die een gebruiker heeft aangemaakt. Het is optioneel gelinkt aan een verhaal.
+
+Post: Een post die een bepaalde personage maakt. 
 
 ## ✅ Ontvankelijkheidscriteria
 
-- [ ] Het project van Web Services voldoet aan **alle** ontvankelijkheidscriteria zoals beschreven in de rubrics.
-- [ ] Het project van Front-end Web Development voldoet aan **alle** ontvankelijkheidscriteria zoals beschreven in de rubrics.
+- [X] Het project van Web Services voldoet aan **alle** ontvankelijkheidscriteria zoals beschreven in de rubrics.
+
 
 ## 🚀 Extra technologieën
 
-> **Instructie:** Beschrijf welke extra technologieën je hebt gebruikt. Vermeld waarom je deze hebt gekozen.
-
-### Front-end Web Development
-
-- <LINK_NAAR_NPM_PACKAGE>
-  - [Reden van keuze]
-- ...
-
-image processing
-
+Beschrijf
 ### Web Services
-formidable
 
-- <LINK_NAAR_NPM_PACKAGE>
-  - [Reden van keuze]
-- ...
+
+- <https://www.npmjs.com/package/multer>
+  - Ik wou dat personages een mogelijkheid hadden om foto's up te loaden. Multer zorgt voor gemakkelijke manier om files te uploaden.
 
 
 ## 🤔 Reflectie
 
-> **Instructie:** Reflecteer eerlijk over je leerproces en het project. Dit helpt zowel jezelf als de docenten om de cursus te verbeteren.
-
 **Wat heb je geleerd?**
 
-[Beschrijf je belangrijkste leermoment...]
+Dit is mijn eerste interactie met een backend coderen, dus het was een grote leerervaring over hoe dat het werkte. 
 
 **Wat vond je goed aan dit project?**
 
-[Positieve aspecten...]
+Ik ben trots op mezelf voor de CurrentPersonage() decorator. Ik wou een manier vinden dat een gebruiker gemakkelijk van personage kon verwisselen. Door een extra header mee te sturen (personageId), kan ik ervoor zorgen dat de huidige personage deel is van de request.user, zonder opnieuw in te loggen.
 
 **Wat zou je anders doen?**
 
-[Verbeterpunten voor jezelf...]
+Ik zou op voorhand een overzichtelijker structuur voorzien, met een duidelijke TODO lijst. Heel vaak geraakte ik in de war tijdens het project, omdat ik wist dat ik nog iets moest controleren of aanpassen, maar geen idee meer had wat het was of waar dat het was.
 
 **Wat waren de grootste uitdagingen?**
 
-[Moeilijkheden die je bent tegengekomen...]
+Mijn twee grootste uitdagingen waren het implementeren van Multer en het online zetten van de databank.
 
 **Wat zou je behouden aan de cursus?**
 
-[Wat werkt goed...]
+Heel de cursus was een duidelijke opbouw van hoe dat je een backend codeert, dus als ik ooit zoiets opnieuw zou doen, zou ik het in dezelfde stappen doen als de cursus.
 
 **Wat zou je toevoegen/aanpassen?**
 
-[Suggesties voor verbetering...]
-
+Aan de cursus zou ik niets aanpassen of toevoegen. Ik zou graag nog likes willen toevoegen aan de backend, zodat personages elkaars posts kunnen liken.

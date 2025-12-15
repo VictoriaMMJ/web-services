@@ -30,10 +30,6 @@ import { type Session } from '../type/auth';
   status: 401,
   description: 'Niet geautoriseerd',
 })
-@ApiResponse({
-  status: 404,
-  description: 'Verhaal met de gegeven id niet gevonden',
-})
 @Controller('verhalen')
 export class VerhaalController {
   constructor(
@@ -56,6 +52,10 @@ export class VerhaalController {
     status: 200,
     description: 'Verhaal succesvol opgehaald',
   })
+  @ApiResponse({
+    status: 404,
+    description: 'Verhaal met de gegeven id niet gevonden',
+  })
   @Get(':id')
   async getVerhaalById(
     @CurrentUser() user: Session,
@@ -67,6 +67,10 @@ export class VerhaalController {
   @ApiResponse({
     status: 200,
     description: 'Personages van verhaal succesvol opgehaald',
+  })
+  @ApiResponse({
+    status: 404,
+    description: 'Verhaal met de gegeven id niet gevonden',
   })
   @Get(':id/personages')
   async getPersonagesFromVerhaal(
@@ -101,6 +105,10 @@ export class VerhaalController {
     status: 400,
     description: 'Ongeldige gegevens voor het bijwerken van het verhaal',
   })
+  @ApiResponse({
+    status: 404,
+    description: 'Verhaal met de gegeven id niet gevonden',
+  })
   @Put(':id')
   async updateVerhaal(
     @Param('id', ParseIntPipe) id: number,
@@ -114,6 +122,10 @@ export class VerhaalController {
   @ApiResponse({
     status: 204,
     description: 'Verhaal succesvol verwijderd',
+  })
+  @ApiResponse({
+    status: 404,
+    description: 'Verhaal met de gegeven id niet gevonden',
   })
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)

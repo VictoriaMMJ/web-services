@@ -35,33 +35,24 @@ async function seedGebruikers() {
   await db.insert(schema.gebruikers).values([
     {
       id: 1,
-      username: 'johnD',
-      email: 'john.doe@hotmail.com',
-      passwordHash: await hashPassword('jdww'),
-      firstName: 'john',
-      lastName: 'doe',
+      username: 'test',
+      email: 'test.user@hotmail.com',
+      passwordHash: await hashPassword('userWachtwoord'),
+      firstName: 'test',
+      lastName: 'user',
       roles: [Role.USER],
     },
     {
       id: 2,
-      username: 'jane',
-      email: 'jane.doe@hotmail.com',
-      passwordHash: await hashPassword('janeww'),
-      firstName: 'jane',
-      lastName: 'doe',
+      username: 'test2',
+      email: 'test2.user@hotmail.com',
+      passwordHash: await hashPassword('userWachtwoord'),
+      firstName: 'test2',
+      lastName: 'user',
       roles: [Role.USER],
     },
     {
       id: 3,
-      username: 'jake',
-      email: 'jake.doe@hotmail.com',
-      passwordHash: await hashPassword('jakeww'),
-      firstName: 'jake',
-      lastName: 'doe',
-      roles: [Role.USER],
-    },
-    {
-      id: 4,
       username: 'eigenaar',
       email: 'admin@hotmail.com',
       passwordHash: await hashPassword('eigenaar'),
@@ -80,30 +71,21 @@ async function seedPersonages() {
   await db.insert(schema.personages).values([
     {
       id: 1,
-      firstName: 'john',
-      lastName: 'doe',
-      foto: '/john.png',
-      bio: 'Dit is de bio van John Doe',
+      firstName: 'test',
+      lastName: 'personage',
+      foto: null,
+      bio: 'Dit is de bio van test',
       userId: 1,
-      verhaalId: null,
+      verhaalId: 1,
     },
     {
       id: 2,
-      firstName: 'jane',
-      lastName: 'doe',
-      foto: '/jane.png',
-      bio: 'Dit is de bio van Jane Doe',
-      userId: 1,
-      verhaalId: 1,
-    },
-    {
-      id: 3,
-      firstName: 'jake',
-      lastName: 'doe',
-      foto: '/jake.png',
-      bio: 'Dit is de bio van Jake Doe',
+      firstName: 'test2',
+      lastName: 'personage',
+      foto: null,
+      bio: 'Dit is de bio van tweede test',
       userId: 2,
-      verhaalId: 1,
+      verhaalId: null,
     },
   ]);
 
@@ -116,10 +98,10 @@ async function seedVerhalen() {
   await db.insert(schema.verhalen).values([
     {
       id: 1,
-      titel: "Jake's supercool verhaal",
-      omschrijving: 'verhaal van jake en jane',
+      titel: 'Test verhaal',
+      omschrijving: 'verhaal over test',
       isPrive: true,
-      makerId: 2,
+      makerId: 1,
     },
   ]);
 
@@ -133,13 +115,13 @@ async function seedLocaties() {
     {
       id: 1,
       naam: 'huis',
-      beschrijving: 'de huis van Jake',
+      beschrijving: 'een huis',
       verhaalId: 1,
     },
     {
       id: 2,
-      naam: 'huis',
-      beschrijving: 'de huis van Jane',
+      naam: 'stad',
+      beschrijving: 'een stad',
       verhaalId: 1,
     },
   ]);
@@ -156,7 +138,7 @@ async function seedPost() {
       inhoud: 'Dit is een post',
       isReactie: false,
       datum: new Date('03/05/2025'),
-      locatieId: null,
+      locatieId: 1,
       personageId: 1,
       postId: null,
     },
@@ -165,8 +147,8 @@ async function seedPost() {
       inhoud: 'Dit is een reactie',
       isReactie: true,
       datum: new Date('04/05/2025'),
-      locatieId: 1,
-      personageId: 3,
+      locatieId: null,
+      personageId: 2,
       postId: 1,
     },
   ]);
@@ -187,16 +169,6 @@ async function seedPersonageRelaties() {
       vanPersonageId: 2,
       naarPersonageId: 1,
       relatieType: 'vrienden',
-    },
-    {
-      vanPersonageId: 2,
-      naarPersonageId: 3,
-      relatieType: 'siblings',
-    },
-    {
-      vanPersonageId: 3,
-      naarPersonageId: 2,
-      relatieType: 'siblings',
     },
   ]);
 

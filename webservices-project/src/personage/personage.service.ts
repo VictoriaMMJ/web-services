@@ -7,13 +7,15 @@ import {
   CreatePersonageRequestDto,
   PersonageDetailResponseDto,
   PersonageListResponseDto,
+  RelatieListResponseDto,
+  RelatieResponseDto,
   UpdatePersonageRequestDto,
 } from './personage.dto';
 import {
   type DatabaseProvider,
   InjectDrizzle,
 } from '../drizzle/drizzle.provider';
-import { personages } from '../drizzle/schema';
+import { personageRelaties, personages } from '../drizzle/schema';
 import { and, eq } from 'drizzle-orm';
 import { UploadService } from '../upload/upload.service';
 import { Role } from '../auth/roles';
@@ -25,7 +27,8 @@ export class PersonageService {
     private readonly db: DatabaseProvider,
     private readonly uploadService: UploadService,
   ) { }
-  async getAll(): Promise<PersonageListResponseDto> {
+  async getAll(
+  ): Promise<PersonageListResponseDto> {
     const items = await this.db.query.personages.findMany({
       columns: {
         id: true,
@@ -95,29 +98,23 @@ export class PersonageService {
     currentUser: number,
     roles: string[],
   ): Promise<PersonageDetailResponseDto> {
-    // Get the old personage to retrieve the old foto filename
-    const oldPersonage = await this.getById(id);
-
     const isAdmin = roles.includes(Role.ADMIN);
-    if (!isAdmin && oldPersonage.gebruiker.id !== currentUser) {
+    if (!isAdmin && id !== currentUser) {
       throw new ForbiddenException(
         'Je hebt geen toestemming om dit personage bij te werken',
       );
     }
-
+    const oldPersonage = await this.getById(id);
     if (foto && oldPersonage.foto) {
       await this.uploadService.replaceFile(
-        foto,
         oldPersonage.foto,
         './uploads/personages',
-      );
+      ); // we moeten de oude foto vervangen in uploads/personages. Als we dit niet doen, blijven er foto's die niet gebruikt zijn in uploads
     }
     await this.db
       .update(personages)
       .set({ firstName, lastName, foto, bio, verhaalId })
       .where(eq(personages.id, id));
-
-    // If a new foto is provided, delete the old one
 
     return this.getById(id);
   }
@@ -157,5 +154,102 @@ export class PersonageService {
       },
     });
     return { items };
+  }
+
+  async getRelatiesFromPersonageID(
+    personageId: number,
+  ): Promise<RelatieListResponseDto> {
+    const items = await this.db
+      .select({
+        vanPersonageId: personageRelaties.vanPersonageId,
+        naarPersonageId: personageRelaties.naarPersonageId,
+        relatieType: personageRelaties.relatieType,
+      })
+      .from(personageRelaties)
+      .where(eq(personageRelaties.vanPersonageId, personageId));
+
+    return { items };
+  }
+
+  async addRelation(
+    vanId: number,
+    naarId: number,
+    relatieType: 'vijanden' | 'ouder' | 'siblings' | 'kind' | 'vrienden' | null,
+  ): Promise<RelatieListResponseDto> {
+    // Verify both personages exist
+    const vanPersonage = await this.db.query.personages.findFirst({
+      where: eq(personages.id, vanId),
+    });
+    const naarPersonage = await this.db.query.personages.findFirst({
+      where: eq(personages.id, naarId),
+    });
+
+    if (!vanPersonage || !naarPersonage) {
+      throw new NotFoundException('Een of beide personages bestaan niet');
+    }
+
+    await this.db.insert(personageRelaties).values({
+      vanPersonageId: vanId,
+      naarPersonageId: naarId,
+      relatieType: relatieType,
+    });
+
+    return this.getRelatiesFromPersonageID(vanId);
+  }
+
+  async deleteRelation(
+    vanId: number,
+    naarId: number,
+  ): Promise<RelatieListResponseDto> {
+    const [verwijderd] = await this.db
+      .delete(personageRelaties)
+      .where(
+        and(
+          eq(personageRelaties.vanPersonageId, vanId),
+          eq(personageRelaties.naarPersonageId, naarId),
+        ),
+      );
+
+    if (verwijderd.affectedRows === 0) {
+      throw new NotFoundException('Relatie bestaat niet');
+    }
+
+    return this.getRelatiesFromPersonageID(vanId);
+  }
+
+  async updateRelation(
+    vanId: number,
+    naarId: number,
+    relatieType: 'vijanden' | 'ouder' | 'siblings' | 'kind' | 'vrienden' | null,
+  ): Promise<RelatieResponseDto> {
+    await this.db
+      .update(personageRelaties)
+      .set({ relatieType })
+      .where(
+        and(
+          eq(personageRelaties.vanPersonageId, vanId),
+          eq(personageRelaties.naarPersonageId, naarId),
+        ),
+      );
+
+    const updated = await this.db
+      .select()
+      .from(personageRelaties)
+      .where(
+        and(
+          eq(personageRelaties.vanPersonageId, vanId),
+          eq(personageRelaties.naarPersonageId, naarId),
+        ),
+      );
+
+    if (!updated.length) {
+      throw new NotFoundException('Relatie bestaat niet');
+    }
+
+    return {
+      vanPersonageId: updated[0].vanPersonageId,
+      naarPersonageId: updated[0].naarPersonageId,
+      relatieType: updated[0].relatieType,
+    };
   }
 }

@@ -5,6 +5,7 @@ gebruikersnaam
 wachtwoord
 voornaam
 achternaam
+role
 
 [Personage]
 *personageID
@@ -12,14 +13,13 @@ voornaam
 achternaam
 foto
 bio
-eigenschappen
 +gebruikerID
 +verhaalID
 
 [Post]
 *postID
 inhoud
-soort
+isReactie
 datum
 +locatieID
 +personageID
@@ -30,10 +30,6 @@ datum
 +vanPersonageID
 +naarPersonageID
 relatieType
-
-[Like]
-+personageID
-+postID
 
 
 [Verhaal]
@@ -58,8 +54,6 @@ Personage 1--* Post
 Post 1--* Post
 Personage 1--* PersonageRelatie
 PersonageRelatie *--1 Personage
-Like *--1 Post
-Like *--1 Personage
 Verhaal 1--* Personage
 Verhaal 1--* Locatie
 Verhaal *--1 Gebruiker

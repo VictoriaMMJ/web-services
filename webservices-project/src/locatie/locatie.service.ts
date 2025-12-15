@@ -95,7 +95,6 @@ export class LocatieService {
     currentUser: number,
     roles: string[],
   ): Promise<void> {
-    // First, get the locatie to check the verhaal
     const locatie = await this.db.query.locaties.findFirst({
       where: eq(locaties.id, id),
     });
@@ -116,11 +115,6 @@ export class LocatieService {
       );
     }
 
-    const [verwijderd] = await this.db
-      .delete(locaties)
-      .where(eq(locaties.id, id));
-    if (verwijderd.affectedRows === 0) {
-      throw new NotFoundException('Er bestaat geen locatie met deze id');
-    }
+    await this.db.delete(locaties).where(eq(locaties.id, id));
   }
 }

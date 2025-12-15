@@ -30,7 +30,7 @@ export class VerhaalService {
         omschrijving: true,
         isPrive: true,
       },
-      where: roles.includes(Role.ADMIN)
+      where: roles.includes(Role.ADMIN) //roep enkel je eigen verhalen op
         ? undefined
         : eq(verhalen.makerId, userId),
       with: {
@@ -54,7 +54,7 @@ export class VerhaalService {
   ): Promise<VerhaalDetailResponseDto> {
     const whereCondition = roles.includes(Role.ADMIN)
       ? eq(verhalen.id, id)
-      : and(eq(verhalen.id, id), eq(verhalen.makerId, userid));
+      : and(eq(verhalen.id, id), eq(verhalen.makerId, userid)); //Je mag enkel je eigen verhalen oproepen
     const verhaal = await this.db.query.verhalen.findFirst({
       columns: {
         id: true,

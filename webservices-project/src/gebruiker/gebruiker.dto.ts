@@ -86,6 +86,7 @@ export class RegisterGebruikerRequestDto {
     name: 'password',
     example: 'StrongP@ssw0rd!',
     description: 'Het wachtwoord van de gebruiker',
+    minLength: 8,
     maxLength: 255,
   })
   password: string;

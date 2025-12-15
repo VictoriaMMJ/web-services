@@ -25,8 +25,6 @@ import { CheckUserAccessGuard } from '../auth/guards/userAccess.guard';
 import { CurrentUser } from '../auth/decorators/curentUser.decorator';
 import { ParseUserIdPipe } from '../auth/pipes/parseUserId.pipe';
 import { type Session } from '../type/auth';
-import { VerhaalService } from '../verhaal/verhaal.service';
-import { PersonageService } from '../personage/personage.service';
 
 import { ApiBearerAuth, ApiResponse, ApiTags } from '@nestjs/swagger';
 
@@ -36,17 +34,11 @@ import { ApiBearerAuth, ApiResponse, ApiTags } from '@nestjs/swagger';
   status: 401,
   description: 'Niet geautoriseerd',
 })
-@ApiResponse({
-  status: 404,
-  description: 'Gebruiker met de gegeven id niet gevonden',
-})
 @Controller('gebruikers')
 export class GebruikerController {
   constructor(
     private readonly gebruikerService: GebruikerService,
     private readonly authService: AuthService,
-    private readonly verhaalService: VerhaalService,
-    private readonly personageService: PersonageService,
   ) { }
   @ApiResponse({
     status: 200,
@@ -63,8 +55,8 @@ export class GebruikerController {
     description: 'Gebruiker succesvol opgehaald',
   })
   @ApiResponse({
-    status: 400,
-    description: 'Slechte id',
+    status: 404,
+    description: 'Gebruiker met de gegeven id niet gevonden',
   })
   @Get(':id')
   @UseGuards(CheckUserAccessGuard)
@@ -85,12 +77,12 @@ export class GebruikerController {
     description: 'Ongeldige gegevens voor registratie',
   })
   @Public()
-  @Post() // 👇 1
+  @Post()
   async registerUser(
     @Body() registerDto: RegisterGebruikerRequestDto,
   ): Promise<LoginResponseDto> {
-    const token = await this.authService.register(registerDto); // 👈 2
-    return { token }; // 👈 3
+    const token = await this.authService.register(registerDto);
+    return { token };
   }
 
   @ApiResponse({
@@ -101,15 +93,19 @@ export class GebruikerController {
     status: 400,
     description: 'Ongeldige gegevens voor het bijwerken van de gebruiker',
   })
+  @ApiResponse({
+    status: 404,
+    description: 'Gebruiker met de gegeven id niet gevonden',
+  })
   @Put(':id')
-  @UseGuards(CheckUserAccessGuard) // 👈
+  @UseGuards(CheckUserAccessGuard)
   async updateUserById(
-    @Param('id', ParseUserIdPipe) id: 'me' | number, // 👈
-    @CurrentUser() user: Session, // 👈
+    @Param('id', ParseUserIdPipe) id: 'me' | number,
+    @CurrentUser() user: Session,
     @Body() dto: UpdateGebruikerRequestDto,
   ): Promise<PublicUserResponseDto> {
     return await this.gebruikerService.updateById(
-      id === 'me' ? user.id : id, // 👈
+      id === 'me' ? user.id : id,
       dto,
     );
   }
@@ -118,15 +114,17 @@ export class GebruikerController {
     status: 204,
     description: 'Gebruiker succesvol verwijderd',
   })
+  @ApiResponse({
+    status: 404,
+    description: 'Gebruiker met de gegeven id niet gevonden',
+  })
   @HttpCode(HttpStatus.NO_CONTENT)
   @Delete(':id')
-  @UseGuards(CheckUserAccessGuard) // 👈
+  @UseGuards(CheckUserAccessGuard)
   async deleteUserById(
-    @Param('id', ParseUserIdPipe) id: 'me' | number, // 👈
-    @CurrentUser() user: Session, // 👈
+    @Param('id', ParseUserIdPipe) id: 'me' | number,
+    @CurrentUser() user: Session,
   ): Promise<void> {
-    return await this.gebruikerService.deleteById(
-      id === 'me' ? user.id : id, // 👈
-    );
+    return await this.gebruikerService.deleteById(id === 'me' ? user.id : id);
   }
 }

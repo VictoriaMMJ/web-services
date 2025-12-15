@@ -39,7 +39,7 @@ export class AuthGuard implements CanActivate {
         id: payload.sub,
         email: payload.email,
         roles: payload.roles,
-        personageId: Number(personageId),
+        personageId: personageId,
       };
     } catch (err) {
       if (err.name === 'TokenExpiredError') {

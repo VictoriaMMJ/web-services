@@ -25,10 +25,6 @@ import { type Session } from '../type/auth';
   status: 401,
   description: 'Niet geautoriseerd',
 })
-@ApiResponse({
-  status: 404,
-  description: 'Locatie met de gegeven id niet gevonden',
-})
 @Controller('locaties')
 export class LocatieController {
   constructor(private readonly locatieService: LocatieService) { }
@@ -37,6 +33,10 @@ export class LocatieController {
     status: 200,
     description: 'Locatie succesvol opgehaald',
     type: LocatieDetailResponseDto,
+  })
+  @ApiResponse({
+    status: 404,
+    description: 'Locatie met de gegeven id niet gevonden',
   })
   @Get(':id')
   async getLocatieById(
@@ -72,6 +72,10 @@ export class LocatieController {
     status: 400,
     description: 'Ongeldige gegevens voor het bijwerken van de locatie',
   })
+  @ApiResponse({
+    status: 404,
+    description: 'Locatie met de gegeven id niet gevonden',
+  })
   @Put(':id')
   async updateLocatie(
     @Param('id', ParseIntPipe) id: number,
@@ -89,6 +93,10 @@ export class LocatieController {
   @ApiResponse({
     status: 204,
     description: 'Locatie succesvol verwijderd',
+  })
+  @ApiResponse({
+    status: 404,
+    description: 'Locatie met de gegeven id niet gevonden',
   })
   @HttpCode(HttpStatus.NO_CONTENT)
   @Delete(':id')

@@ -1,8 +1,4 @@
-import {
-  Injectable,
-  NotFoundException,
-  ForbiddenException,
-} from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import {
   type DatabaseProvider,
   InjectDrizzle,
@@ -13,8 +9,9 @@ import {
   PostListResponseDto,
   UpdatePostDto,
 } from './post.dto';
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import { posts } from '../drizzle/schema';
+import { Role } from '../auth/roles';
 
 @Injectable()
 export class PostService {
@@ -22,7 +19,10 @@ export class PostService {
     @InjectDrizzle()
     private readonly db: DatabaseProvider,
   ) { }
-  async getAll(personage: number): Promise<PostListResponseDto> {
+  async getAll(
+    personage: number,
+    roles: string[],
+  ): Promise<PostListResponseDto> {
     const items = await this.db.query.posts.findMany({
       columns: {
         id: true,
@@ -30,7 +30,9 @@ export class PostService {
         isReactie: true,
         datum: true,
       },
-      where: eq(posts.personageId, personage),
+      where: roles.includes(Role.ADMIN)
+        ? undefined
+        : eq(posts.personageId, personage),
       with: {
         locatie: true,
         personage: true,
@@ -40,7 +42,14 @@ export class PostService {
     return { items };
   }
 
-  async getById(id: number): Promise<PostDetailResponseDto> {
+  async getById(
+    id: number,
+    personage: number,
+    roles: string[],
+  ): Promise<PostDetailResponseDto> {
+    const whereCondition = roles.includes(Role.ADMIN)
+      ? eq(posts.id, id)
+      : and(eq(posts.id, id), eq(posts.personageId, personage));
     const post = await this.db.query.posts.findFirst({
       columns: {
         id: true,
@@ -48,7 +57,7 @@ export class PostService {
         isReactie: true,
         datum: true,
       },
-      where: eq(posts.id, id),
+      where: whereCondition,
       with: {
         locatie: true,
         personage: true,
@@ -76,69 +85,37 @@ export class PostService {
       })
       .$returningId();
 
-    return this.getById(newPost.id);
+    return this.getById(newPost.id, personageId, [Role.USER]);
   }
 
   async updateById(
     id: number,
     personageId: number,
+    roles: string[],
     { inhoud, datum, locatieId }: UpdatePostDto,
   ): Promise<PostDetailResponseDto> {
-    const post = await this.db.query.posts.findFirst({
-      where: eq(posts.id, id),
-    });
-
-    if (!post) {
-      throw new NotFoundException('Geen post met deze ID');
-    }
-
-    if (post.personageId !== personageId) {
-      throw new ForbiddenException(
-        'Je hebt geen toestemming om deze post bij te werken',
-      );
-    }
-
+    const whereCondition = roles.includes(Role.ADMIN)
+      ? eq(posts.id, id)
+      : and(eq(posts.id, id), eq(posts.personageId, personageId));
     await this.db
       .update(posts)
       .set({ inhoud, datum: new Date(datum), locatieId })
-      .where(eq(posts.id, id));
-    return this.getById(id);
+      .where(whereCondition);
+    return this.getById(id, personageId, roles);
   }
 
-  async deleteById(id: number, personageId: number): Promise<void> {
-    const post = await this.db.query.posts.findFirst({
-      where: eq(posts.id, id),
-    });
+  async deleteById(
+    id: number,
+    personageId: number,
+    roles: string[],
+  ): Promise<void> {
+    const whereCondition = roles.includes(Role.ADMIN)
+      ? eq(posts.id, id)
+      : and(eq(posts.id, id), eq(posts.personageId, personageId));
+    const [result] = await this.db.delete(posts).where(whereCondition);
 
-    if (!post) {
-      throw new NotFoundException('Geen post met deze ID');
+    if (result.affectedRows === 0) {
+      throw new NotFoundException('no transaction with this id exists');
     }
-
-    if (post.personageId !== personageId) {
-      throw new ForbiddenException(
-        'Je hebt geen toestemming om deze post te verwijderen',
-      );
-    }
-
-    await this.db.delete(posts).where(eq(posts.id, id));
-  }
-
-  async getPostsFromPersonageID(id: number) {
-    const items = await this.db.query.posts.findMany({
-      columns: {
-        id: true,
-        inhoud: true,
-        isReactie: true,
-        datum: true,
-      },
-      where: eq(posts.personageId, id),
-      with: {
-        locatie: true,
-        personage: true,
-        post: true,
-      },
-    });
-
-    return { items };
   }
 }

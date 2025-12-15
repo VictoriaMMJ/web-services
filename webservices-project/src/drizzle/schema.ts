@@ -38,7 +38,7 @@ export const personages = mysqlTable('personages', {
   id: int('id', { unsigned: true }).primaryKey().autoincrement(),
   firstName: varchar('firstName', { length: 32 }).notNull(),
   lastName: varchar('lastName', { length: 32 }).notNull(),
-  foto: text('foto'), //NIET ACCURAACT: gaat via multer moeten om bestandslocatie te fixen
+  foto: text('foto'),
   bio: text('bio').notNull(),
   userId: int('user_id', { unsigned: true })
     .references(() => gebruikers.id, { onDelete: 'cascade' })
@@ -97,7 +97,7 @@ export const personageRelaties = mysqlTable('personage_relaties', {
   naarPersonageId: int('naar_personage_id', { unsigned: true })
     .references(() => personages.id, { onDelete: 'cascade' })
     .notNull(),
-  relatieType: mysqlEnum(['vijanden', 'ouder', 'siblings', 'kind', 'vrienden']), //moet een relatie langs 2 kanten zijn? mss iets voor de frontend
+  relatieType: mysqlEnum(['vijanden', 'ouder', 'siblings', 'kind', 'vrienden']), 
 });
 
 export const gebruikerRelations = relations(gebruikers, ({ many }) => ({

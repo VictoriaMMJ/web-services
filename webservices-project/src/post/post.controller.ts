@@ -20,6 +20,8 @@ import { PostService } from './post.service';
 
 import { ApiBearerAuth, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CurrentPersonage } from '../auth/decorators/currentPersonage.decorator';
+import { CurrentUser } from 'src/auth/decorators/curentUser.decorator';
+import { type Session } from 'src/type/auth';
 
 @ApiTags('Posts')
 @ApiBearerAuth()
@@ -40,25 +42,27 @@ export class PostController {
   })
   @Get()
   async getAllPosts(
-    @CurrentPersonage() personage: number
+    @CurrentPersonage() personage: number,
+    @CurrentUser() user: Session,
   ): Promise<PostListResponseDto> {
-    return this.postService.getAll(personage);
+    return this.postService.getAll(personage, user.roles);
   }
 
   @ApiResponse({
     status: 200,
     description: 'Reacties op post succesvol opgehaald',
   })
-  
   @ApiResponse({
     status: 200,
     description: 'Post succesvol opgehaald',
   })
   @Get(':id')
   async getPostById(
+    @CurrentUser() user: Session,
+    @CurrentPersonage() personage: number,
     @Param('id', ParseIntPipe) id: number,
   ): Promise<PostDetailResponseDto> {
-    return this.postService.getById(Number(id));
+    return this.postService.getById(id, personage, user.roles);
   }
 
   @ApiResponse({
@@ -71,10 +75,10 @@ export class PostController {
   })
   @Post()
   async createPost(
-    @CurrentPersonage() personage: { id: number },
+    @CurrentPersonage() personage: number,
     @Body() dto: CreatePostRequestDto,
   ): Promise<PostDetailResponseDto> {
-    return this.postService.create(dto, personage.id);
+    return this.postService.create(dto, personage);
   }
 
   @ApiResponse({
@@ -89,9 +93,10 @@ export class PostController {
   async updatePost(
     @Param('id', ParseIntPipe) id: number,
     @Body() dto: UpdatePostDto,
-    @CurrentPersonage() personage: { id: number },
+    @CurrentUser() user: Session,
+    @CurrentPersonage() personage: number,
   ): Promise<PostDetailResponseDto> {
-    return this.postService.updateById(id, personage.id, dto);
+    return this.postService.updateById(id, personage, user.roles, dto);
   }
   @ApiResponse({
     status: 204,
@@ -100,9 +105,10 @@ export class PostController {
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   async deletePost(
-    @CurrentPersonage() personage: { id: number },
+    @CurrentPersonage() personage: number,
+    @CurrentUser() user: Session,
     @Param('id', ParseIntPipe) id: number,
   ): Promise<void> {
-    return this.postService.deleteById(id, personage.id);
+    return this.postService.deleteById(id, personage, user.roles);
   }
 }

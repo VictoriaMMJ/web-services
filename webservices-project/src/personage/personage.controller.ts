@@ -24,7 +24,6 @@ import {
 } from './personage.dto';
 
 import { PersonageService } from './personage.service';
-import { RelatieService } from './relatie.service';
 
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
@@ -42,15 +41,10 @@ import { ApiBearerAuth, ApiResponse, ApiTags } from '@nestjs/swagger';
   status: 401,
   description: 'Niet geautoriseerd',
 })
-@ApiResponse({
-  status: 404,
-  description: 'Personage met de gegeven id niet gevonden',
-})
 @Controller('personages')
 export class PersonageController {
   constructor(
     private readonly personageService: PersonageService,
-    private readonly relatieService: RelatieService,
     private readonly uploadService: UploadService,
   ) { }
   @ApiResponse({
@@ -58,13 +52,18 @@ export class PersonageController {
     description: 'Personages succesvol opgehaald',
   })
   @Get()
-  async getAllPersonages(): Promise<PersonageListResponseDto> {
+  async getAllPersonages(
+  ): Promise<PersonageListResponseDto> {
     return this.personageService.getAll();
   }
 
   @ApiResponse({
     status: 200,
     description: 'Personage succesvol opgehaald',
+  })
+  @ApiResponse({
+    status: 404,
+    description: 'Personage met de gegeven id niet gevonden',
   })
   @Get(':id')
   async getPersonageById(
@@ -79,18 +78,26 @@ export class PersonageController {
     status: 200,
     description: 'Relaties voor personage succesvol opgehaald',
   })
+  @ApiResponse({
+    status: 404,
+    description: 'Personage met de gegeven id niet gevonden',
+  })
   @Get('/:id/relaties')
   async getRelatiesForSelected(
     @Param('id', ParseIntPipe) id: number,
     @CurrentPersonage() personage: { id: number },
   ): Promise<RelatieListResponseDto> {
     const personageId = personage ? personage.id : id;
-    return this.relatieService.getRelatiesFromPersonageID(personageId);
+    return this.personageService.getRelatiesFromPersonageID(personageId);
   }
 
   @ApiResponse({
     status: 201,
     description: 'Relatie succesvol toegevoegd',
+  })
+  @ApiResponse({
+    status: 404,
+    description: 'Personage met de gegeven id niet gevonden',
   })
   @HttpCode(HttpStatus.CREATED)
   @Post(':id/relaties')
@@ -101,18 +108,18 @@ export class PersonageController {
     body: {
       naarPersonageId: number;
       relatieType:
-      | 'vijanden'
-      | 'ouder'
-      | 'siblings'
-      | 'kind'
-      | 'vrienden'
-      | null;
+        | 'vijanden'
+        | 'ouder'
+        | 'siblings'
+        | 'kind'
+        | 'vrienden'
+        | null;
     },
   ): Promise<RelatieListResponseDto> {
     const personageId = personage ? personage.id : id;
     const dto: RelatieResponseDto = { vanPersonageId: personageId, ...body };
 
-    return this.relatieService.addRelation(
+    return this.personageService.addRelation(
       dto.vanPersonageId,
       dto.naarPersonageId,
       dto.relatieType,
@@ -123,6 +130,10 @@ export class PersonageController {
     status: 200,
     description: 'Relatie succesvol verwijderd',
   })
+  @ApiResponse({
+    status: 404,
+    description: 'Personage met de gegeven id niet gevonden',
+  })
   @Delete(':id/relaties/:naarId')
   async deleteRelation(
     @Param('id', ParseIntPipe) id: number,
@@ -130,7 +141,7 @@ export class PersonageController {
     @CurrentPersonage() personage: { id: number },
   ): Promise<RelatieListResponseDto> {
     const personageId = personage ? personage.id : id;
-    return this.relatieService.deleteRelation(personageId, naarId);
+    return this.personageService.deleteRelation(personageId, naarId);
   }
 
   @ApiResponse({
@@ -159,12 +170,10 @@ export class PersonageController {
     @Body() createPersonageDto: CreatePersonageRequestDto,
     @CurrentUser() currentUser: Session,
   ): Promise<PersonageDetailResponseDto> {
-    // Validate and set foto only when a file is provided; allow null otherwise
     if (file) {
       const validation = this.uploadService.validateFile(file, {
         destination: './uploads/personages',
         allowedMimes: ['image/jpeg', 'image/png', 'image/webp'],
-        maxFileSize: 5 * 1024 * 1024, // 5MB
       });
 
       if (!validation.valid) {
@@ -186,6 +195,10 @@ export class PersonageController {
     status: 400,
     description: 'Ongeldige gegevens voor het bijwerken van het personage',
   })
+  @ApiResponse({
+    status: 404,
+    description: 'Personage met de gegeven id niet gevonden',
+  })
   @Put(':id')
   @UseInterceptors(
     FileInterceptor('foto', {
@@ -205,6 +218,13 @@ export class PersonageController {
     @CurrentUser() currentUser: Session,
   ): Promise<PersonageDetailResponseDto> {
     if (file) {
+      const validation = this.uploadService.validateFile(file, {
+        destination: './uploads/personages',
+        allowedMimes: ['image/jpeg', 'image/png', 'image/webp'],
+      });
+      if (!validation.valid) {
+        throw new BadRequestException(validation.error);
+      }
       updatePersonageDto.foto = file.filename;
     } else {
       updatePersonageDto.foto = null;
@@ -221,6 +241,10 @@ export class PersonageController {
     status: 204,
     description: 'Personage succesvol verwijderd',
   })
+  @ApiResponse({
+    status: 404,
+    description: 'Personage met de gegeven id niet gevonden',
+  })
   @HttpCode(HttpStatus.NO_CONTENT)
   @Delete(':id')
   async deletePersonage(
@@ -233,7 +257,4 @@ export class PersonageController {
       currentUser.roles,
     );
   }
-
-  // get relaties
-  // roept op van  personage
 }
