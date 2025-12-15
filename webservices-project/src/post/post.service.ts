@@ -39,7 +39,6 @@ export class PostService {
         post: true,
       },
     });
-    console.log(personage);
     return { items };
   }
 
@@ -116,7 +115,7 @@ export class PostService {
     const [result] = await this.db.delete(posts).where(whereCondition);
 
     if (result.affectedRows === 0) {
-      throw new NotFoundException('no transaction with this id exists');
+      throw new NotFoundException('Geen post met deze ID');
     }
   }
 }

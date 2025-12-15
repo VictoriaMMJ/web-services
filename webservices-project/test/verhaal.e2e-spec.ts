@@ -179,7 +179,6 @@ describe('Verhalen', () => {
         .post(url)
         .send({
           titel: 'Incomplete Story',
-          // missing omschrijving
           isPrive: false,
         })
         .auth(userAuthToken, { type: 'bearer' });

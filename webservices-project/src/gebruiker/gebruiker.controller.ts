@@ -77,6 +77,7 @@ export class GebruikerController {
     description: 'Ongeldige gegevens voor registratie',
   })
   @Public()
+  @HttpCode(HttpStatus.CREATED)
   @Post()
   async registerUser(
     @Body() registerDto: RegisterGebruikerRequestDto,

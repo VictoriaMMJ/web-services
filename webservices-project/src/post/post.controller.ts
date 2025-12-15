@@ -74,6 +74,7 @@ export class PostController {
     description: 'Ongeldige gegevens voor het aanmaken van een post',
   })
   @Post()
+  @HttpCode(HttpStatus.CREATED)
   async createPost(
     @CurrentPersonage() personage: number,
     @Body() dto: CreatePostRequestDto,

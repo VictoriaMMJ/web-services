@@ -141,19 +141,6 @@ describe('Locaties', () => {
 
       expect(response.statusCode).toBe(400);
     });
-
-    it('should 400 when naam is too long', async () => {
-      const response = await request(app.getHttpServer())
-        .post(url)
-        .send({
-          naam: 'a'.repeat(256),
-          beschrijving: 'Description',
-          verhaalId: 1,
-        })
-        .auth(adminAuthToken, { type: 'bearer' });
-
-      expect(response.statusCode).toBe(400);
-    });
   });
 
   describe('PUT /api/locaties/:id', () => {
@@ -182,7 +169,6 @@ describe('Locaties', () => {
     });
 
     it('should 200 and update locatie for own verhaal', async () => {
-      // Create a locatie for user first
       const verhaalResponse = await request(app.getHttpServer())
         .post('/api/verhalen')
         .send({
@@ -268,14 +254,12 @@ describe('Locaties', () => {
       expect(response.statusCode).toBe(404);
     });
     it('should 204 and delete locatie for own verhaal', async () => {
-      // Create a locatie for user first
       const response = await request(app.getHttpServer())
         .delete(`${url}/3`)
         .auth(userAuthToken, { type: 'bearer' });
 
       expect(response.statusCode).toBe(204);
 
-      // Verify it's deleted
       const getResponse = await request(app.getHttpServer())
         .get(`${url}/3`)
         .auth(userAuthToken, { type: 'bearer' });

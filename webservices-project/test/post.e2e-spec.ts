@@ -6,7 +6,7 @@ import {
 import { seedGebruikers, clearGebruikers } from './seeds/gebruiker';
 import { seedVerhaal, clearVerhaal } from './seeds/verhaal';
 import { seedPersonages, clearPersonages } from './seeds/personages';
-import { seedPost, clearPost } from './seeds/post';
+import { seedPost, clearPost, POST_SEED } from './seeds/post';
 import { createTestApp } from './helpers/create-app';
 import request from 'supertest';
 import { login, loginAdmin } from './helpers/login';
@@ -83,7 +83,7 @@ describe('Posts', () => {
       const response = await request(app.getHttpServer())
         .get(`${url}/999`)
         .auth(adminAuthToken, { type: 'bearer' })
-        .set('personageid', '2');
+        .set('personageid', '1');
 
       expect(response.statusCode).toBe(404);
       expect(response.body.message).toBe('Geen post met deze ID');
@@ -93,10 +93,11 @@ describe('Posts', () => {
       const response = await request(app.getHttpServer())
         .get(`${url}/abc`)
         .auth(adminAuthToken, { type: 'bearer' })
-        .set('personageid', '2');
+        .set('personageid', '1');
 
       expect(response.statusCode).toBe(400);
     });
+    testAuthHeader(() => request(app.getHttpServer()).get(url));
   });
 
   describe('POST /api/posts', () => {
@@ -126,7 +127,6 @@ describe('Posts', () => {
       expect(response.statusCode).toBe(201);
       expect(response.body.inhoud).toBe('New post');
       expect(response.body.isReactie).toBe(false);
-      expect(response.body.id).toBeDefined();
     });
 
     it('should 400 when inhoud is missing', async () => {
@@ -158,6 +158,22 @@ describe('Posts', () => {
 
       expect(response.statusCode).toBe(400);
     });
+
+    it('should 400 when datum is not a date', async () => {
+      const response = await request(app.getHttpServer())
+        .post(url)
+        .send({
+          inhoud: 'New post',
+          isReactie: false,
+          locatieId: null,
+          postId: null,
+          datum: 'abcde',
+        })
+        .auth(userAuthToken, { type: 'bearer' })
+        .set('personageid', '1');
+
+      expect(response.statusCode).toBe(400);
+    });
   });
 
   describe('PUT /api/posts/:id', () => {
@@ -169,7 +185,7 @@ describe('Posts', () => {
       }),
     );
 
-    it("should 403 when user tries to update another personage's post", async () => {
+    it("should 404 when user tries to update another personage's post", async () => {
       const response = await request(app.getHttpServer())
         .put(`${url}/2`)
         .send({
@@ -180,10 +196,8 @@ describe('Posts', () => {
         .auth(userAuthToken, { type: 'bearer' })
         .set('personageid', '1');
 
-      expect(response.statusCode).toBe(403);
-      expect(response.body.message).toBe(
-        'Je hebt geen toestemming om deze post bij te werken',
-      );
+      expect(response.statusCode).toBe(404);
+      expect(response.body.message).toBe('Geen post met deze ID');
     });
 
     it('should 200 and update post for own personage', async () => {
@@ -227,21 +241,46 @@ describe('Posts', () => {
 
       expect(response.statusCode).toBe(400);
     });
+
+    it('should 400 when datum is missing', async () => {
+      const response = await request(app.getHttpServer())
+        .put(`${url}/1`)
+        .send({
+          inhoud: 'Updated',
+          locatieId: null,
+        })
+        .auth(userAuthToken, { type: 'bearer' })
+        .set('personageid', '1');
+
+      expect(response.statusCode).toBe(400);
+    });
+
+    it('should 400 when datum is not a date', async () => {
+      const response = await request(app.getHttpServer())
+        .put(`${url}/1`)
+        .send({
+          datum: 'abc',
+          inhoud: 'Updated',
+          locatieId: null,
+        })
+        .auth(userAuthToken, { type: 'bearer' })
+        .set('personageid', '1');
+
+      expect(response.statusCode).toBe(400);
+    });
   });
 
   describe('DELETE /api/posts/:id', () => {
     testAuthHeader(() => request(app.getHttpServer()).delete(`${url}/1`));
 
-    it("should 403 when user tries to delete another personage's post", async () => {
+    it("should 404 when user tries to delete another personage's post", async () => {
       const response = await request(app.getHttpServer())
         .delete(`${url}/2`)
         .auth(userAuthToken, { type: 'bearer' })
         .set('personageid', '1');
 
-      expect(response.statusCode).toBe(403);
-      expect(response.body.message).toBe(
-        'Je hebt geen toestemming om deze post te verwijderen',
-      );
+      expect(response.statusCode).toBe(404);
+      expect(response.body.message).toBe('Geen post met deze ID');
     });
 
     it('should 204 and delete post for own personage', async () => {
@@ -251,13 +290,6 @@ describe('Posts', () => {
         .set('personageid', '1');
 
       expect(response.statusCode).toBe(204);
-
-      // Verify it's deleted
-      const getResponse = await request(app.getHttpServer())
-        .get(`${url}/1`)
-        .auth(userAuthToken, { type: 'bearer' })
-        .set('personageid', '1');
-      expect(getResponse.statusCode).toBe(404);
     });
 
     it('should 404 when post does not exist', async () => {

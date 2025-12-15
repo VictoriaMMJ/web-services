@@ -137,7 +137,6 @@ describe('Gebruikers', () => {
     it('should 400 when required fields are missing', async () => {
       const response = await request(app.getHttpServer()).post(url).send({
         username: 'incomplete.user',
-        // missing password
         firstName: 'Incomplete',
         lastName: 'User',
         email: 'new.user@example.com',
@@ -197,7 +196,7 @@ describe('Gebruikers', () => {
   });
 
   describe('PUT /api/gebruikers/:id', () => {
-    it('should 200 and return the updated place', async () => {
+    it('should 200 and return the updated gebruiker', async () => {
       const response = await request(app.getHttpServer())
         .put(`${url}/1`)
         .send({
