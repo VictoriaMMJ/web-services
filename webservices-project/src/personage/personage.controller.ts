@@ -66,11 +66,9 @@ export class PersonageController {
   })
   @Get(':id')
   async getPersonageById(
-    @CurrentPersonage() personage: { id: number },
     @Param('id', ParseIntPipe) id: number,
   ): Promise<PersonageDetailResponseDto> {
-    const personageId = personage ? personage.id : id;
-    return this.personageService.getById(personageId);
+    return this.personageService.getById(id);
   }
 
   @ApiResponse({

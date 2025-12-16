@@ -142,22 +142,19 @@ export class PersonageListResponseDto {
 }
 
 export class RelatieResponseDto {
-  @ApiProperty({
+  @IsNumber({
     example: 1,
     description: 'De ID van het personage dat de relatie heeft gestart',
-    type: 'number',
   })
   vanPersonageId: number;
-  @ApiProperty({
+  @IsNumber({
     example: 2,
     description: 'De ID van het personage dat de relatie ontvangt',
-    type: 'number',
   })
   naarPersonageId: number;
-  @ApiProperty({
+  @IsString({
     nullable: true,
-    required: false,
-    type: 'string',
+    optional: true,
     example: 'vrienden',
     description:
       'Het type relatie tussen de twee personages (vijanden, ouder, siblings, kind, vrienden)',
