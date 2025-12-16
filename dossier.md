@@ -43,7 +43,9 @@
 
 ## 📖 Projectbeschrijving
 
-Het doel van mijn project is om een soort sociale media te maken voor personages die gebruikers aanmaken. Het doelgroep zijn mensen die met hun personages een collaboratieve verhaal willen maken. Elke gebruiker heeft de mogelijkheid om meerdere personages te maken. Een personage gaat een profiel hebben, waar posts op staan dat ze geschreven hebben. Deze personages kunnen dan gelinkt worden aan een verhaal, ze kunnen reageren op elkaars posts en kunnen hun relaties aanpassen met andere personage.
+Het doel van dit project is het maken van een sociale media voor personages die door gebruikers worden aangemaakt. De doelgroep bestaat uit mensen die samen een collaboratief verhaal willen schrijven via hun personages.
+
+Elke gebruiker kan meerdere personages aanmaken. Elk personage heeft een eigen profiel waarop berichten worden geplaatst. Personages kunnen worden gekoppeld aan één verhaal, reageren op elkaars berichten en hun onderlinge relaties beheren en aanpassen.
 
 
 ![ERD](https://kroki.io/erd/svg/eNptkcFugzAMhu9-CqTdQBz6DpOmSTugatql6sGAB9lCjJJA1bevQ4BmaJfE_vFvfw6XN6rtpH7JXiHvtvj9FWhApWFXnEEc4IZN72_MtoVZzkULEsXQsiaASyXlbLAjaTlusbT8z_LNnqFWDEU6vJjJ9ohaQmnHzodOckmuTM9TC8qdCRuvCFr00wCF5gYlDeZ0ZrHaUqwz6VB6lTFoqrRYkGwq2Fj5eR8pdPiKVALz5PPKkwYeXNNb9TMr0wlbZdVMUAwY1xHrR8QT6xN0eYCaEme6N8BLFknZuF6NDnayLC_LU7b_ueTDqSzzLDwYhCNNDyWHt4CjEEfsKqyrH9x_5XXHXTxSBqJF2wrhAQob2OU=)

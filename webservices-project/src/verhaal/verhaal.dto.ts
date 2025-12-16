@@ -44,13 +44,6 @@ export class VerhaalDetailResponseDto extends VerhaalResponseDto {
 }
 
 export class createVerhaalRequestDto {
-  @IsNumber({
-    name: 'makerId',
-    example: 1,
-    description: 'De ID van de maker van het verhaal',
-  })
-  makerId: number;
-
   @IsString({
     example: 'Het Avontuur van de Dappere Ridder',
     description: 'De titel van het verhaal',
