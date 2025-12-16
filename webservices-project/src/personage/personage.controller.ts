@@ -52,8 +52,7 @@ export class PersonageController {
     description: 'Personages succesvol opgehaald',
   })
   @Get()
-  async getAllPersonages(
-  ): Promise<PersonageListResponseDto> {
+  async getAllPersonages(): Promise<PersonageListResponseDto> {
     return this.personageService.getAll();
   }
 
@@ -104,26 +103,11 @@ export class PersonageController {
   async addRelation(
     @Param('id', ParseIntPipe) id: number,
     @CurrentPersonage() personage: { id: number },
-    @Body()
-    body: {
-      naarPersonageId: number;
-      relatieType:
-        | 'vijanden'
-        | 'ouder'
-        | 'siblings'
-        | 'kind'
-        | 'vrienden'
-        | null;
-    },
+    @Body() dto: RelatieResponseDto,
   ): Promise<RelatieListResponseDto> {
     const personageId = personage ? personage.id : id;
-    const dto: RelatieResponseDto = { vanPersonageId: personageId, ...body };
-
-    return this.personageService.addRelation(
-      dto.vanPersonageId,
-      dto.naarPersonageId,
-      dto.relatieType,
-    );
+    dto.vanPersonageId = personageId;
+    return this.personageService.addRelation(dto);
   }
 
   @ApiResponse({

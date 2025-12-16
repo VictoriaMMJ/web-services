@@ -27,8 +27,7 @@ export class PersonageService {
     private readonly db: DatabaseProvider,
     private readonly uploadService: UploadService,
   ) { }
-  async getAll(
-  ): Promise<PersonageListResponseDto> {
+  async getAll(): Promise<PersonageListResponseDto> {
     const items = await this.db.query.personages.findMany({
       columns: {
         id: true,
@@ -171,30 +170,9 @@ export class PersonageService {
     return { items };
   }
 
-  async addRelation(
-    vanId: number,
-    naarId: number,
-    relatieType: 'vijanden' | 'ouder' | 'siblings' | 'kind' | 'vrienden' | null,
-  ): Promise<RelatieListResponseDto> {
-    // Verify both personages exist
-    const vanPersonage = await this.db.query.personages.findFirst({
-      where: eq(personages.id, vanId),
-    });
-    const naarPersonage = await this.db.query.personages.findFirst({
-      where: eq(personages.id, naarId),
-    });
-
-    if (!vanPersonage || !naarPersonage) {
-      throw new NotFoundException('Een of beide personages bestaan niet');
-    }
-
-    await this.db.insert(personageRelaties).values({
-      vanPersonageId: vanId,
-      naarPersonageId: naarId,
-      relatieType: relatieType,
-    });
-
-    return this.getRelatiesFromPersonageID(vanId);
+  async addRelation(dto: RelatieResponseDto): Promise<RelatieListResponseDto> {
+    await this.db.insert(personageRelaties).values(dto);
+    return this.getRelatiesFromPersonageID(dto.vanPersonageId);
   }
 
   async deleteRelation(
