@@ -1,4 +1,4 @@
-import { IsArray, IsEmail } from 'class-validator';
+import { IsEmail } from 'class-validator';
 import { IsString } from 'nestjs-swagger-dto';
 import { Expose } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
@@ -60,7 +60,7 @@ export class PublicUserResponseDto {
 }
 
 export class GebruikerListResponseDto {
-  @IsArray()
+  @ApiProperty({ type: () => [PublicUserResponseDto] })
   items: PublicUserResponseDto[];
 }
 

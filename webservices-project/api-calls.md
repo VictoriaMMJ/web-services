@@ -2,15 +2,15 @@
 
 
 ## Gebruiker
-* GET /api/gebruikers <- geimplement
+* GET /api/gebruikers
   * get gebruikers
-* GET /api/gebruikers/:id <- geimplement
+* GET /api/gebruikers/:id 
   * get gebruiker met bepaalde id 
-* POST /api/gebruikers <- geimplement
+* POST /api/gebruikers 
   * nieuwe gebruiker toevoegen
-* PUT /api/gebruikers/:id <- geimplement
+* PUT /api/gebruikers/:id 
   * gebruiker updaten
-* DELETE /api/gebruikers/:id <-geimplent
+* DELETE /api/gebruikers/:id
   * gebruiker verwijderen
   
 
@@ -44,9 +44,11 @@
   
 
 
-* GET /api/personages/:id/relaties <- geimplement
+* GET /api/personages/:id/relaties 
   * get de personagerelaties die bij een bepaalde personage horen
 * POST /api/personages/:id/relaties/:personageID
+  * maak een personagerelatie aan bij een bepaalde personage
+* PUT /api/personages/:id/relaties/:personageID
   * maak een personagerelatie aan bij een bepaalde personage
 * DELETE /api/personages/:id/relaties/:personageID
   * update een personagerelatie aan bij een bepaalde personage
