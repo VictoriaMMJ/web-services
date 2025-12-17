@@ -94,15 +94,7 @@ export class PersonageService {
   async updateById(
     id: number,
     { firstName, lastName, foto, bio, verhaalId }: UpdatePersonageRequestDto,
-    currentUser: number,
-    roles: string[],
   ): Promise<PersonageDetailResponseDto> {
-    const isAdmin = roles.includes(Role.ADMIN);
-    if (!isAdmin && id !== currentUser) {
-      throw new ForbiddenException(
-        'Je hebt geen toestemming om dit personage bij te werken',
-      );
-    }
     const oldPersonage = await this.getById(id);
     if (foto && oldPersonage.foto) {
       await this.uploadService.replaceFile(

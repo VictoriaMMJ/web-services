@@ -197,7 +197,6 @@ export class PersonageController {
     @Param('id', ParseIntPipe) id: number,
     @UploadedFile() file: Express.Multer.File | undefined,
     @Body() updatePersonageDto: UpdatePersonageRequestDto,
-    @CurrentUser() currentUser: Session,
   ): Promise<PersonageDetailResponseDto> {
     if (file) {
       const validation = this.uploadService.validateFile(file, {
@@ -214,8 +213,6 @@ export class PersonageController {
     return this.personageService.updateById(
       id,
       updatePersonageDto,
-      currentUser.id,
-      currentUser.roles,
     );
   }
 
