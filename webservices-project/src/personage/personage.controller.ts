@@ -210,10 +210,7 @@ export class PersonageController {
     } else {
       updatePersonageDto.foto = null;
     }
-    return this.personageService.updateById(
-      id,
-      updatePersonageDto,
-    );
+    return this.personageService.updateById(id, updatePersonageDto);
   }
 
   @ApiResponse({
