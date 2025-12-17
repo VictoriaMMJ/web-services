@@ -69,7 +69,6 @@ Post: Een post die een bepaalde personage maakt.
 
 ## 🚀 Extra technologieën
 
-Beschrijf
 ### Web Services
 
 
