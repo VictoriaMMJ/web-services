@@ -1,7 +1,6 @@
 import {
   Injectable,
-  NotFoundException,
-  ForbiddenException,
+  NotFoundException
 } from '@nestjs/common';
 import {
   CreatePersonageRequestDto,
@@ -167,10 +166,7 @@ export class PersonageService {
     return this.getRelatiesFromPersonageID(dto.vanPersonageId);
   }
 
-  async deleteRelation(
-    vanId: number,
-    naarId: number,
-  ): Promise<RelatieListResponseDto> {
+  async deleteRelation(vanId: number, naarId: number): Promise<void> {
     const [verwijderd] = await this.db
       .delete(personageRelaties)
       .where(
@@ -183,8 +179,6 @@ export class PersonageService {
     if (verwijderd.affectedRows === 0) {
       throw new NotFoundException('Relatie bestaat niet');
     }
-
-    return this.getRelatiesFromPersonageID(vanId);
   }
 
   async updateRelation(

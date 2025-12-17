@@ -120,9 +120,9 @@ export class PersonageController {
   async deleteRelation(
     @Param('id', ParseIntPipe) id: number,
     @Param('naarId', ParseIntPipe) naarId: number,
-    @CurrentPersonage() personage: { id: number },
-  ): Promise<RelatieListResponseDto> {
-    const personageId = personage ? personage.id : id;
+    @CurrentPersonage() personage: number,
+  ): Promise<void> {
+    const personageId = personage ? personage : id;
     return this.personageService.deleteRelation(personageId, naarId);
   }
 
