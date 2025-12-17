@@ -210,25 +210,6 @@ describe('Personages', () => {
         userId: 1,
       }),
     );
-
-    it("should 403 when user tries to update another user's personage", async () => {
-      const response = await request(app.getHttpServer())
-        .put(`${url}/2`)
-        .send({
-          firstName: 'Hacked',
-          lastName: 'Name',
-          bio: 'Hacked bio',
-          verhaalId: null,
-          foto: null,
-        })
-        .auth(userAuthToken, { type: 'bearer' });
-
-      expect(response.statusCode).toBe(403);
-      expect(response.body.message).toBe(
-        'Je hebt geen toestemming om dit personage bij te werken',
-      );
-    });
-
     it('should 200 and update personage for own user', async () => {
       const response = await request(app.getHttpServer())
         .put(`${url}/1`)

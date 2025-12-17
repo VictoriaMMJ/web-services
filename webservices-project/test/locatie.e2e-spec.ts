@@ -175,7 +175,6 @@ describe('Locaties', () => {
           titel: 'User Story 2',
           omschrijving: 'Another story by user',
           isPrive: false,
-          makerId: 1,
         })
         .auth(userAuthToken, { type: 'bearer' });
 

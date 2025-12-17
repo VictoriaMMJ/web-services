@@ -150,7 +150,6 @@ describe('Verhalen', () => {
           titel: 'New Story',
           omschrijving: 'A new story description',
           isPrive: false,
-          makerId: 1,
         })
         .auth(userAuthToken, { type: 'bearer' });
 
@@ -262,7 +261,6 @@ describe('Verhalen', () => {
           titel: 'Updated Story',
           omschrijving: 'Updated description',
           isPrive: false,
-          makerId: 1,
         })
         .auth(adminAuthToken, { type: 'bearer' });
 
@@ -284,7 +282,6 @@ describe('Verhalen', () => {
           titel: 'Non-existent Story',
           omschrijving: 'Description',
           isPrive: false,
-          makerId: 1,
         })
         .auth(adminAuthToken, { type: 'bearer' });
 

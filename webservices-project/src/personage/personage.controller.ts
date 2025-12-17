@@ -82,9 +82,9 @@ export class PersonageController {
   @Get('/:id/relaties')
   async getRelatiesForSelected(
     @Param('id', ParseIntPipe) id: number,
-    @CurrentPersonage() personage: { id: number },
+    @CurrentPersonage() personage: number,
   ): Promise<RelatieListResponseDto> {
-    const personageId = personage ? personage.id : id;
+    const personageId = personage ? personage : id;
     return this.personageService.getRelatiesFromPersonageID(personageId);
   }
 
@@ -100,10 +100,10 @@ export class PersonageController {
   @Post(':id/relaties')
   async addRelation(
     @Param('id', ParseIntPipe) id: number,
-    @CurrentPersonage() personage: { id: number },
+    @CurrentPersonage() personage: number,
     @Body() dto: RelatieResponseDto,
   ): Promise<RelatieListResponseDto> {
-    const personageId = personage ? personage.id : id;
+    const personageId = personage ? personage : id;
     dto.vanPersonageId = personageId;
     return this.personageService.addRelation(dto);
   }
