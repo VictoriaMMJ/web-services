@@ -8,7 +8,7 @@
 - **GitHub repository:** <https://github.com/HOGENT-frontendweb/frontendweb-2526-madrugamonteirojorgevictoria>
 - **Online versies:**
   - **Back-end:** <https://frontendweb-2526.onrender.com/docs>
-- **Demo:** <LINK_NAAR_DEMO_VIDEO>
+- **Demo:** <https://hogent.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=23528402-3242-4190-a118-b3b601167998>
 
 ## 🔐 Logingegevens
 
@@ -57,6 +57,8 @@ Verhaal: De verhaal die een gebruiker heeft aangemaakt. Hiermee kan je meerdere 
 Locatie: De locaties die binnen een bepaalde verhaal voorkomen. 
 
 Personage: De personage die een gebruiker heeft aangemaakt. Het is optioneel gelinkt aan een verhaal.
+
+PersonageRelatie: De relatie tussen twee personages.
 
 Post: Een post die een bepaalde personage maakt. 
 
